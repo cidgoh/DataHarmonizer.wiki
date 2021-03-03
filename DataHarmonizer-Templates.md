@@ -8,6 +8,7 @@ Spreadsheet templates are located under the **/templates/** folder, one subfolde
 | **reference.html** | An HTML page that provides template column documentation in readable report format. The DataHarmonizer template menu system has a link to this. |
 | **reference_template.html** | An HTML formatted page template which is used by make_data.py to generate reference.html. Title, descriptive text and styling (via doc.css) can all be customized for this report.  The "{html}" search and replace expressing is all that make_data.py adjusts. There is a generic **/template/reference_template.html** that can be copied into a new template and modified. |
 | **doc.css** | An HTML style sheet (css) used to style reference.html |
+| **export.js** | There are inevitably export data transformation cases that DataHarmonizer's generic field export options can't handle.  For this custom coding in an **export.js** file is required. |
 
 Other files can be included the template folder as desired. DataHarmonizer software is not involved in the creation of these files, so they must be manually updated as the template evolves.  For example:
 
@@ -23,7 +24,9 @@ Other files can be included the template folder as desired. DataHarmonizer softw
 * Ensure that column fields of data.tsv don't have extra carriage returns as these likely will cause errors by make_data.py in converting to data.js json file. These can be detected when viewing data.tsv by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return is in content of a spreadsheet cell text value.
 * As well, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
 * The data.tsv template's first row contains DataHarmonizer column names.
-* Optional: the second row contains [**Robot template**](http://robot.obolibrary.org/template) commands that enable the template to be compiled into an ontology .owl format as a possibly useful data product. No values need to be in this row if no .owl output is needed. If a .owl file is desired however, then only terms that have an ID column field value will be included in .owl version of template.
+* Optional: the second row contains [**Robot template**](http://robot.obolibrary.org/template) commands that enable the template to be compiled into an ontology .owl format as a possibly useful data product. 
+  * No values need to be in this row if no .owl output is needed. 
+  * If a .owl file is desired however, then only terms that have an ID column field value will be included in .owl version of template.
 * Remaining rows detail spreadsheet template column specifications, or categorical selection list items within those columns.
 
 ### Template specification columns:
@@ -43,8 +46,10 @@ Note column field help info provided by some fields below is available when user
 | max value | Numeric maximum value to validate field entry by. |
 | capitalize | On data entry or validation, capitalize field content according to setting.  Leaves text unchanged when no value is provided.  Options: lower / UPPER / Title |
 | description | Helpful description of what field is about. Available in column help info. |
-| guidance | Data entry guidance for a field.  Available in column help info.|
+| guidance | Data entry guidance for a field.  Available in column help info. |
 | examples | Data entry examples. Available in column help info. |
+| EXPORT_[export format keyword] | Any field that begins with "EXPORT_" prefix supplies information about an [export format keyword] format that DataHarmonizer can export the template's data to. Details below. |
+| remaining fields ... | DataHarmonizer does not use any other fields, but template managers may include them for the robot .owl output content or other purposes. |
 
 ### Datatype
 
@@ -59,6 +64,23 @@ The datatype column mentioned above accepts the following values:
 | xs:nonNegativeInteger | An integer >= 0 |
 | xs:decimal | A decimal number |
 | provenance | Marks a field that when Validated, automatically receives a prefix of "DataHarmonizer provenance: vX.Y.Z" in addition to its existing content.|
+
+### EXPORT_ fields
+
+Template specification columns that are named **EXPORT_[export format keyword]** (e.g. EXPORT_GSAID) get translated into a simple export format data structure associated with each applicable template column field in data.js.  
+
+If the export format keyword is listed in main.js at top in the TEMPLATES dictionary, its dictionary key becomes a menu option under the DataHarmonizer "Export To ..." menu list.
+
+* For DataHarmonizer template column field specifications, a value in an EXPORT_[export format keyword] column field is treated as an export format column name to export the template spreadsheet's column field data to.
+* Similarly, for template select and multiple select values, a value in an EXPORT_[export format keyword] will cause a source field to be transformed into given target export field.
+
+Two additional features enable many common transform tasks:
+* A pipe "|" symbol existing in an EXPORT_ field value will cause the source template's field value to be channeled to the multiple export fields separated by the pipe. If an export field target is mentioned on multiple field specification rows of the template, then the values of the source fields, if any, will be concatenated into a target field, in order (with empty component value placeholders).
+* In addition, if a targeted export field has a "[export field name]:[string]" format, then the value will actually be transformed to the given string. This allows conversion of values from source to export, and is pertinent to selection lists choices that vary across systems but which are semantically equivalent.
+
+* **Examples to come ...** *
+
+There are inevitably export data transformation cases that the above functionality can't handle.  For this custom coding in an **export.js** file is required. Documentation on this coming soon!
 
 
 ## Testing and using templates
