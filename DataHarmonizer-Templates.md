@@ -42,8 +42,8 @@ Note column field help info provided by some fields below is available when user
 | source | Used to name a select list field that row's select list should be replicated from.  For example, a "citizenship" select field sourced from a "country of birth" select list of countries. |
 | data status | A customizable list of additional metadata select options to include with given (select or numeric or text) input field to indicate if a value was missing, not collected, etc. Format: semicolon separated list of options. Options are also displayed in column help info. |
 | requirement | Indicates data entry recommended or required status for field, which also controls colour coding and visibility options of column header Options: "required" (header shown in yellow) or "recommended" (header shown in purple). |
-| min value | Numeric minimum value to validate field entry by. |
-| max value | Numeric maximum value to validate field entry by. |
+| min value | Numeric minimum value to validate numeric field entry by. |
+| max value | Numeric maximum value to validate numeric field entry by. |
 | capitalize | On data entry or validation, capitalize field content according to setting.  Leaves text unchanged when no value is provided.  Options: lower / UPPER / Title |
 | description | Helpful description of what field is about. Available in column help info. |
 | guidance | Data entry guidance for a field.  Available in column help info. |
@@ -75,8 +75,8 @@ If the export format keyword is listed in main.js at top in the TEMPLATES dictio
 * Similarly, for template select and multiple select values, a value in an EXPORT_[export format keyword] will cause a source field to be transformed into given target export field.
 
 Two additional features enable many common transform tasks:
-* A pipe "|" symbol existing in an EXPORT_ field value will cause the source template's field value to be channeled to the multiple export fields separated by the pipe. If an export field target is mentioned on multiple field specification rows of the template, then the values of the source fields, if any, will be concatenated into a target field, in order (with empty component value placeholders).
-* In addition, if a targeted export field has a "[export field name]:[string]" format, then the value will actually be transformed to the given string. This allows conversion of values from source to export, and is pertinent to selection lists choices that vary across systems but which are semantically equivalent.
+* A pipe "|" symbol existing in an EXPORT_ field value will cause the source template's field value to be channeled to the multiple export fields separated by the pipe. If an export field target is mentioned on multiple field specification rows of the template, then the values of the source fields, if any, will be concatenated into the export target field, in order (with delimiters as placeholders for any empty component values).
+* In addition, if a targeted export field is specified as a key:value pair, i.e. "[export field name]:[string]" format, then the input field value will be transformed to the given export string value. This allows conversion of values from source to export, and is pertinent to selection lists choices that vary across systems but which are semantically equivalent.
 
 ***Examples to come ...***
 
