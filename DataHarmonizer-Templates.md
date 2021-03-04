@@ -57,10 +57,10 @@ The datatype column mentioned above accepts the following values:
 
 | datatype | description |
 | --- | --- |
-| xs:token | an XML string |
-| xs:date | an XML date
-| select | a field with a pulldown menu of selection options.  Can be indented as a hierarchy. |
-| multiple | a field with a popup menu allowing multiple selection/deselection of items in a given hierarchy of terms. | 
+| xs:token | An XML string |
+| xs:date | An XML date
+| select | A field with a pulldown menu of selection options.  Can be indented as a hierarchy. |
+| multiple | A field with a popup menu allowing multiple selection/deselection of items in a given hierarchy of terms. | 
 | xs:nonNegativeInteger | An integer >= 0 |
 | xs:decimal | A decimal number |
 | provenance | Marks a field that when Validated, automatically receives a prefix of "DataHarmonizer provenance: vX.Y.Z" in addition to its existing content.|
