@@ -85,11 +85,13 @@ There are inevitably export data transformation cases that the above functionali
 
 ## Testing and using templates
 
-A number of templates are hard-coded into the DataHarmonizer menu system (at top of main.js), but one can load a template that is not in the menu by using the following URL parameter:
+A number of templates are hard-coded into the DataHarmonizer menu system (see TEMPLATE dictionary at top of main.js), but one can load a template that is not in the menu by using the following URL pattern with "template" parameter:
 
-A second way to access templates directly, rather than by the hard-coded menu system, is to specify the DataHarmonizer template subfolder via a "template" URL parameter.  For example, local file reference
+    file:///Users/[path to DataHarmonizer app folder]/DataHarmonizer/main.html?template=[template folder name]
 
-    file:///Users/[your user name and document folder]/DataHarmonizer/main.html?template=gisaid 
+For example, local file reference
+
+    file:///Users/[path to DataHarmonizer app folder]/DataHarmonizer/main.html?template=gisaid 
 
 and web URL
 
