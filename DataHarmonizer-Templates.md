@@ -87,13 +87,13 @@ There are inevitably export data transformation cases that the above functionali
 
 A number of templates are hard-coded into the DataHarmonizer menu system (see TEMPLATE dictionary at top of main.js), but one can load a template that is not in the menu by using the following URL pattern with "template" parameter:
 
-    file:///Users/[path to DataHarmonizer app folder]/DataHarmonizer/main.html?template=[template folder name]
+    //[path to DataHarmonizer app folder]/DataHarmonizer/main.html?template=[template folder name]
 
 For example, local file reference
 
     file:///Users/[path to DataHarmonizer app folder]/DataHarmonizer/main.html?template=gisaid 
 
-and web URL
+or web URL
 
     http://genepio.org/DataHarmonizer/main.html?template=gisaid 
 
