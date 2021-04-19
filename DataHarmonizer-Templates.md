@@ -58,6 +58,7 @@ The datatype column mentioned above accepts the following values:
 | datatype | description |
 | --- | --- |
 | xs:token | An XML string |
+| xs:unique | A xs:token which should be unique in a dataset. Good for validating sample identifiers for example |
 | xs:date | An XML date
 | select | A field with a pulldown menu of selection options.  Can be indented as a hierarchy. |
 | multiple | A field with a popup menu allowing multiple selection/deselection of items in a given hierarchy of terms. | 
