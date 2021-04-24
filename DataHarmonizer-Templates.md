@@ -31,7 +31,9 @@ Other files can be included the template folder as desired. DataHarmonizer softw
 
 ### Template specification columns:
 
-Note column field help info provided by some fields below is available when user double clicks on column header.
+*These are currently a custom set of fields specific to DataHarmonizer, but DataHarmonizer will be upgraded to use the **[LinkML specification](https://linkml.github.io/linkml-model/docs/)** in the near future*
+
+Note column field help info provided by some fields below (which includes description, guidance, and examples) is available when user double clicks on column header.
 
 | field | description |
 | --- | --- |
