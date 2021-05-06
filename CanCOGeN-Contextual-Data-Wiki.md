@@ -1,3 +1,5 @@
+![CanCOGeN VirusSeq](https://www.genomecanada.ca/sites/default/files/images/featured/banners-virusseq.jpg)
+
 # Table of Contents
 
 - [**What is Contextual Data?**](#what-is-contextual-data-)
@@ -130,7 +132,7 @@ Curation of vocabulary for required metadata fields has been prioritized, howeve
 
 The diagram below outlines how CanCOGeN data harmonization integrates into the data flow of laboratories that submit their own sequence data and laboratories that submit their samples to the National Microbiology Laboratory (NML).
 
-[TEMPORARILY UNAVAILABLE]
+![Dataflow Diagram - NOT FINALIZED](https://drive.google.com/uc?export=view&id=16ypFHa5jx4zDw-2___-I7O2ekn3HouOX)
 
 # Training and Webinars
 
@@ -161,6 +163,7 @@ The diagram below outlines how CanCOGeN data harmonization integrates into the d
 * **Outline:** Importance of well-structured, harmonized contextual data; Collection template/validator application installation; Entering data; Validation; Export.
 
 # Papers and Resources
+_SOP = Standard Operating Procedure_
 
 ### DataHarmonizer
 * [Latest Release](https://github.com/Public-Health-Bioinformatics/DataHarmonizer/releases)
@@ -172,11 +175,12 @@ The diagram below outlines how CanCOGeN data harmonization integrates into the d
 ### CNPHI LaSER Upload SOP:
 * [Online Published Version](https://docs.google.com/document/d/e/2PACX-1vRUAWGPP44_Dlbmpx8FimS-jweA2d3KIBGsh2JgUiWzKlXT_O4gz44fCbyqqH1JAnprWsRaFHkjZMKj/pub) (latest version)
 
-### Publications & Reports
-* CanCOGeN VirusSeq - Canadian Case Report Form Analysis: https://www.genomecanada.ca/sites/default/files/2020-12-10_crf_report_.pdf
-* Dynamic linkage of COVID-19 test results between Public Health England's Second Generation Surveillance System and UK BioBank: https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.000397
-* COVID-19 pandemic reveals the peril of ignoring metadata standards: https://www.nature.com/articles/s41597-020-0524-5
-* Standardized Metadata for Human Pathogen/Vector Genomic Sequences: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0099979
+### Relevant Publications
+* (2020) **International adoption of the CanCOGeN specification by PHA4GE:** https://www.preprints.org/manuscript/202008.0220/v1
+* (2020) **CanCOGeN VirusSeq comparison and analysis of Canadian public health SARS-CoV-2 case report forms:** https://www.genomecanada.ca/sites/default/files/2020-12-10_crf_report_.pdf
+* (2020) **Dynamic linkage of COVID-19 test results between Public Health England's Second Generation Surveillance System and UK BioBank:** https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.000397
+* (2020) **COVID-19 pandemic reveals the peril of ignoring metadata standards:** https://www.nature.com/articles/s41597-020-0524-5
+* (2014) **Standardized Metadata for Human Pathogen/Vector Genomic Sequences:** https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0099979
 
 # Contact Information
 Users are also encouraged to contact the contextual data harmonization team as they can readily provide assistance for troubleshooting and curation. 
