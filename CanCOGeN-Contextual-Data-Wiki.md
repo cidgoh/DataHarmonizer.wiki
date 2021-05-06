@@ -106,7 +106,7 @@ It is important to remember that prospective contextual data collection is easie
 
 # Case Report Forms and Surveillance
 
-Case report forms are the primary data collection tool for gathering information about patients at the point of sample collection (for diagnostic testing). This information includes contact details, demographic information, risks and exposures (e.g. occupational, patient settings, travel, contact with infected individuals), clinical presentation and pre-existing conditions, symptoms and outcomes, lab testing requisitions and results, and more. In order to compare the information collected in case report forms across provincial and federal jurisdictions, we gathered provincial, territorial, and national SARS-CoV-2 (COVID-19) case collection forms and cross referenced the contents. This information is being compiled into a report that will be shared with CPHLN members and CanCOGeN researchers to better inform discussions regarding enhanced contextual data sharing. 
+Case report forms are the primary data collection tool for gathering information about patients at the point of sample collection (for diagnostic testing). This information includes contact details, demographic information, risks and exposures (e.g. occupational, patient settings, travel, contact with infected individuals), clinical presentation and pre-existing conditions, symptoms and outcomes, lab testing requisitions and results, and more. In order to compare the information collected in case report forms across provincial and federal jurisdictions, we gathered provincial, territorial, and national SARS-CoV-2 (COVID-19) case collection forms and cross referenced the contents. This information is being compiled into a report, available [here](https://www.genomecanada.ca/sites/default/files/2020-12-10_crf_report_.pdf), that will be shared with CPHLN members and CanCOGeN researchers to better inform discussions regarding enhanced contextual data sharing. 
  
 Curation of case report forms is also empowering the contextual data team to generate well-defined controlled vocabularies for standardized reporting. 
  
@@ -122,9 +122,9 @@ A spreadsheet application developed for the Canadian COVID Genomics Network (Can
 
 ## Curation
 
-The meaning and structures (e.g. field header or term label) of vocabulary may vary between different organizations and institutions. As such, the CanCOGeN contextual data team aims to provide fields and terms that are well defined and comprehensive. The curation team manually reviews every term, restructuring and redefining as needed, to ensure the language provided encompasses all the descriptive and prescriptive uses of said term among data providers. These standardized terms will eventually be structured ontologically; each with their own unique ID, content, and relational axioms.
+The meaning and structures (e.g. field header or term label) of vocabulary may vary between different organizations and institutions. As such, the CanCOGeN contextual data team aims to provide fields and terms that are well defined and comprehensive. The curation team manually reviews every term, restructuring and redefining as needed, to ensure the language provided encompasses all the descriptive and prescriptive uses of said term among data providers. These standardized terms are in the process of being structured ontologically; each with their own unique ID, content, and relational axioms.
  
-Curation of vocabulary for required metadata fields has been prioritized, however further curation will be ongoing throughout the project to fulfill additional metadata needs. If a desired term is missing from a pick list, term requests can be made by contacting the curation team.
+Curation of vocabulary for required metadata fields has been prioritized, however further curation will be ongoing throughout the project to fulfill additional metadata needs. If a desired term is missing from a pick list, term requests can be made by [contacting the curation team](#contact-information).
 
 ## Dataflow
 
@@ -134,27 +134,31 @@ The diagram below outlines how CanCOGeN data harmonization integrates into the d
 
 # Training and Webinars
 
-### ​​​​​Tutorial Video Part 1
-* Topic: DataHarmonizer (version 13.6)
-* Presenter: Sarah Savić Kallesøe
-* Developers: Emma Griffiths, Sarah Savić Kallesøe, and Rhiannon Cameron
-* Outline: How to find, download, use, and export from the COVID-19 DataHarmonizer.
+### ​​​​​[Tutorial Video Part 1](http://genepio.org/training/Tutorial_Part_1_DataHarmonizer.mp4)
+* **Topic:** DataHarmonizer (version 13.6)
+* **Date:** November 11th, 2020
+* **Presenter:** Sarah Savić Kallesøe
+* **Developers:** Emma Griffiths, Sarah Savić Kallesøe, and Rhiannon Cameron
+* **Outline:** How to find, download, use, and export from the COVID-19 DataHarmonizer.
 
-### Tutorial Video Part 2
-* Topic: Applying for a CNPHI Account
-* Presenter: Sarah Savić Kallesøe
-* Developers: Emma Griffiths, Sarah Savić Kallesøe, and Rhiannon Cameron
+### [Tutorial Video Part 2](http://genepio.org/training/Tutorial_Part_2_Applying_for_a_CNPHI_Account.mp4)
+* **Topic:** Applying for a CNPHI Account
+* **Date:** November 30th, 2020
+* **Presenter:** Sarah Savić Kallesøe
+* **Developers:** Emma Griffiths, Sarah Savić Kallesøe, and Rhiannon Cameron
 
-### Tutorial Video Part 3
-* Topic: Uploading to CNPHI LaSER
-* Presenter: Sarah Savić Kallesøe
-* Developers: Emma Griffiths, Sarah Savić Kallesøe, and Rhiannon Cameron
-* Outline: How to upload, troubleshoot, and submit your data harmonized csv file to CNPHI LaSER.
+### [Tutorial Video Part 3](http://genepio.org/training/Tutorial_Part_3_Uploading_to_CNPHI_LaSER.mp4)
+* **Topic:** Uploading to CNPHI LaSER
+* **Date:** November 30th, 2020
+* **Presenter:** Sarah Savić Kallesøe
+* **Developers:** Emma Griffiths, Sarah Savić Kallesøe, and Rhiannon Cameron
+* **Outline:** How to upload, troubleshoot, and submit your data harmonized csv file to CNPHI LaSER.
 
-### COVID-19 DataHarmonizer Training Video (June 22nd 2020)
-* Topic: The CanCOGeN DataHarmonizer Training Session
-* Presenters: Emma Griffiths and Ivan Gill
-* Outline: Importance of well-structured, harmonized contextual data; Collection template/validator application installation; Entering data; Validation; Export.
+### [COVID-19 DataHarmonizer Training Video](http://genepio.org/training/DataHarmonizer.mp4)
+* **Topic:** The CanCOGeN DataHarmonizer Training Session
+* **Date:** June 22nd, 2020
+* **Presenters:** Emma Griffiths and Ivan Gill
+* **Outline:** Importance of well-structured, harmonized contextual data; Collection template/validator application installation; Entering data; Validation; Export.
 
 # Papers and Resources
 
