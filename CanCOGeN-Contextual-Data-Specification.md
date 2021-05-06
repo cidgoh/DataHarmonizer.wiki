@@ -187,6 +187,6 @@ Users are also encouraged to contact the contextual data harmonization team as t
  
 If you have any ideas for improving the COVID-19 DataHarmonizer, or have encountered any problems running the application, GitHub users may open an [issue for discussion](https://github.com/Public-Health-Bioinformatics/DataHarmonizer/issues).
 
-For more information or further assistance please contact Dr. William Hsiao at william.hsiao@bccdc.ca or Dr. Emma Griffiths at emma.griffiths@bccdc.ca.
+For more information or further assistance please contact Dr. William Hsiao at wwhsiao@sfu.ca or Dr. Emma Griffiths at emma.griffiths@bccdc.ca.
 
 
