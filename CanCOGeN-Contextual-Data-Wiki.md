@@ -1,3 +1,26 @@
+# Table of Contents
+
+- [What is Contextual Data?](#what-is-contextual-data-)
+- [Importance of Contextual Data to Public Health](#importance-of-contextual-data-to-public-health)
+- [Importance of Well-Structured, Consistent Contextual Data](#importance-of-well-structured--consistent-contextual-data)
+- [Privacy & Contextual Data Stewardship](#privacy---contextual-data-stewardship)
+- [The CanCOGeN Approach to Contextual Data](#the-cancogen-approach-to-contextual-data)
+- [The Three Tiers of CanCOGeN Contextual Data](#the-three-tiers-of-cancogen-contextual-data)
+  * [1) Minimal Contextual Data](#1--minimal-contextual-data)
+  * [2) Enhanced Contextual Data](#2--enhanced-contextual-data)
+  * [2.1) National Contextual Data](#21--national-contextual-data)
+  * [3) Regional Contextual Data](#3--regional-contextual-data)
+- [Case Report Forms and Surveillance](#case-report-forms-and-surveillance)
+- [COVID-19 Data Harmonizer](#covid-19-data-harmonizer)
+- [Curation and Dataflow](#curation-and-dataflow)
+- [Training and Webinars](#training-and-webinars)
+- [Papers and Resources](#papers-and-resources)
+- [Contact Information](#contact-information)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
+
 # What is Contextual Data?
 
 Public health genomics data includes sequence data as well as contextual data (i.e. sample metadata, lab, clinical/epidemiology, and methods data). Contextual data are data that enable further analysis by providing additional information and context about a subject, entity, or event.
@@ -22,18 +45,18 @@ A primary goal of the CanCOGeN initiative is to create consistent, high quality 
  
 We recommend a tiered approach to data management and data sharing for the CanCOGen sequencing consortium, in order to ensure privacy, maximize information linkage, content and interoperability, and to better enable fast analyses to fight COVID-19 in Canada and around the world.
 
-# The Three Tiers of CanCOGeN Contextual Data:
+# The Three Tiers of CanCOGeN Contextual Data
 
-### Tier 1) Minimal Contextual Data
+**Tier 1) Minimal Contextual Data**
   * **Public** - To be shared publicly (NCBI, GISAID).
 
-### Tier 2) Enhanced Contextual Data
+**Tier 2) Enhanced Contextual Data**
   * **National** - To be shared among protected trusted partners (i.e. National Database); will not be shared publicly.
 
-### Tier 3) Enhanced Regional Contextual Data
+**Tier 3) Enhanced Regional Contextual Data**
   * **Regional Use Only** - to remain private for local analyses, which could be shared in the future for research and surveillance purposes.
 
-# Minimal Contextual Data
+## 1) Minimal Contextual Data
 
 In order to meet the minimal requirements of the public sequence repositories (NCBI, GISAID), a minimum contextual data package has been developed using existing community standards, and in collaboration with other national sequencing consortia e.g. US SPHERES and COG-UK.
 
@@ -59,19 +82,19 @@ The proposed minimal contextual data package is comprised of 15 required fields,
 
 _*Isolation source has been subdivided for better data management. See “COVID-19 _DataHarmonizer_” section below for further details._
 
-# Enhanced Contextual Data
+## 2) Enhanced Contextual Data
 
 Enhanced contextual data is data that provides additional information beyond the minimal requirements. We classify enhanced contextual data in two categories based on whether they are shared nationally or for regional use only.
  
 One of the goals of CanCOGeN is to bring public health workers and researchers together to discuss contextual data needs to improve genomic-based analysis. As such, these sets of enhanced contextual data have been and will continue to be established through consensus.
 
-# National Contextual Data
+### National Contextual Data
 
 It is important to recognize that national contextual data will be protected in the national database, and _**will not be shared publicly along with minimal contextual data**_. Different types of enhanced contextual data, if included in the national database, would enable improved tracking, analysis, and modeling of COVID-19 across Canada. Consensus across data providers will be crucial to ensure that the national database is as complete and comprehensive as possible.
  
 The CanCOGeN national contextual data set will be derived from joint discussion and consensus among participating health authorities, with input from participating researchers. As such, the national contextual data set will be discussed at upcoming CPHLN meetings, as well as through additional consultation with member researchers. 
 
-# Regional Contextual Data
+## 3) Regional Contextual Data
 
 In addition to minimal and nationally-shared contextual data, there may be more contextual data that data generators wish to document for local data management and analyses. As such, the contextual data harmonization team will work with consortium members to enable the capture of private contextual data so that it is easier to aggregate and use in local analyses. _**This data will not be shared publicly, nor with the national database, and its collection and use are at the discretion of data generators.**_
  
@@ -99,10 +122,11 @@ The meaning and structures (e.g. field header or term label) of vocabulary may v
  
 Curation of vocabulary for required metadata fields has been prioritized, however further curation will be ongoing throughout the project to fulfill additional metadata needs. If a desired term is missing from a pick list, term requests can be made by contacting the curation team.
 
-# Dataflow
+## Dataflow
 
 The diagram below outlines how CanCOGeN data harmonization integrates into the data flow of laboratories that submit their own sequence data and laboratories that submit their samples to the National Microbiology Laboratory (NML).
 
+[TEMPORARILY UNAVAILABLE]
 
 # Training and Webinars
 
