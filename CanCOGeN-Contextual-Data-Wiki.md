@@ -17,10 +17,6 @@
 - [Papers and Resources](#papers-and-resources)
 - [Contact Information](#contact-information)
 
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
-
-
 # What is Contextual Data?
 
 Public health genomics data includes sequence data as well as contextual data (i.e. sample metadata, lab, clinical/epidemiology, and methods data). Contextual data are data that enable further analysis by providing additional information and context about a subject, entity, or event.
@@ -47,20 +43,20 @@ We recommend a tiered approach to data management and data sharing for the CanCO
 
 # The Three Tiers of CanCOGeN Contextual Data
 
-**Tier 1) Minimal Contextual Data**
+### **Tier 1) Minimal Contextual Data**
   * **Public** - To be shared publicly (NCBI, GISAID).
 
-**Tier 2) Enhanced Contextual Data**
+### **Tier 2) Enhanced Contextual Data**
   * **National** - To be shared among protected trusted partners (i.e. National Database); will not be shared publicly.
 
-**Tier 3) Enhanced Regional Contextual Data**
+### **Tier 3) Enhanced Regional Contextual Data**
   * **Regional Use Only** - to remain private for local analyses, which could be shared in the future for research and surveillance purposes.
 
 ## 1) Minimal Contextual Data
 
-In order to meet the minimal requirements of the public sequence repositories (NCBI, GISAID), a minimum contextual data package has been developed using existing community standards, and in collaboration with other national sequencing consortia e.g. US SPHERES and COG-UK.
+In order to meet the minimal requirements of the public sequence repositories (e.g. [NCBI](https://www.ncbi.nlm.nih.gov/), [GISAID](https://www.gisaid.org/)), a minimum contextual data package has been developed using existing community standards, and in collaboration with other national sequencing (consortia e.g. [US SPHERES](https://www.cdc.gov/coronavirus/2019-ncov/covid-data/spheres.html) and [COG-UK](https://www.cogconsortium.uk/)).
 
-The proposed minimal contextual data package is comprised of 15 required fields, namely:
+The proposed minimal contextual data package is comprised of 23 required fields, namely:
 
 | Contextual Data Field |	Definition |
 | ---- | ---- |
@@ -68,19 +64,27 @@ The proposed minimal contextual data package is comprised of 15 required fields,
 | Sample collected by	| The name of the agency that collected the original sample. |
 | Sequence submitted by	| The name of the agency that generated the sequence. |
 | Sample collection date	| The date on which the sample was collected. |
+| Sample collection date precisions | The precision to which the "Sample collection date" was provided. |
 | Geo_loc name (country)	| The country where the sample was collected. |
 | Geo_loc name (province/territory)	| The province/territory where the sample was collected. |
 | Organism	| Taxonomic name of the organism sampled. |
 | Isolate	| Identifier of the specific isolate. |
+| Purpose of sampling | The reason that the sample was collected. |
+| Purpose of sampling details | The description of why the sample was collected providing specific details. |
 | Isolation source*	| The material sampled. |
 | Host (scientific name)	| The taxonomic, or scientific name of the host. |
 | Host disease	| The name of the disease experienced by the host. |
 | Host age	| Age of host at the time of sampling. |
+| Host age bin | Age of host at the time of sampling, expressed as an age group. |
+| host age unit | The unit used to measure the host age, in either months or years. |
 | Host gender	| The gender of the host at the time of sample collection. |
 | Sequencing instrument	| The model of the sequencing instrument used. |
-| Assembly method	| The name and version number of the assembly method used. |
+| Purpose of sequencing | The reason that the isolate was sequenced. |
+| Purpose of sequencing details | The description of why the sample was sequenced providing specific details. |
+| Consensus sequence method name | The name of the protocol used to produce the consensus sequence. |
+| Consensus sequence method version | The name and version number of the protocol used to produce the consensus sequence.  |
 
-_*Isolation source has been subdivided for better data management. See “COVID-19 _DataHarmonizer_” section below for further details._
+_*Isolation source has been subdivided for better data management. See the [CanCOGeN Metadata Curation SOP](https://docs.google.com/document/d/e/2PACX-1vR4UkqrLaj1-9jxmrNk9mZ4S4Siim8onPHqgdXKd9m1lOroXmekClfPsXlqgFDio1rWZW7lHArSAbOg/pub) section "Describing the material and/or site sampled"._
 
 ## 2) Enhanced Contextual Data
 
@@ -158,7 +162,7 @@ The diagram below outlines how CanCOGeN data harmonization integrates into the d
 * [Latest Release](https://github.com/Public-Health-Bioinformatics/DataHarmonizer/releases)
 
 ### CanCOGeN Contextual Data Curation / DataHarmonizer SOP:
-* [PDF Version 2.1] (https://github.com/Public-Health-Bioinformatics/DataHarmonizer/blob/master/template/canada_covid19/SOP.pdf) copy
+* [PDF Version 2.1](https://github.com/Public-Health-Bioinformatics/DataHarmonizer/blob/master/template/canada_covid19/SOP.pdf)
 * [Online Published Version](https://docs.google.com/document/d/e/2PACX-1vRUAWGPP44_Dlbmpx8FimS-jweA2d3KIBGsh2JgUiWzKlXT_O4gz44fCbyqqH1JAnprWsRaFHkjZMKj/pub) (latest version)
 
 ### CNPHI LaSER Upload SOP:
