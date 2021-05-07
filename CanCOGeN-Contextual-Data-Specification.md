@@ -15,6 +15,7 @@
 - [**Case Report Forms and Surveillance**](#case-report-forms-and-surveillance)
 - [**COVID-19 Data Harmonizer**](#covid-19-data-harmonizer)
 - [**Curation and Dataflow**](#curation-and-dataflow)
+- [**International Adoption**](#international-adoption)
 - [**Ontologizing the Specification**](#ontologizing-the-specification)
 - [**Training and Webinars**](#training-and-webinars)
 - [**Papers and Resources**](#papers-and-resources)
@@ -56,6 +57,7 @@ We recommend a tiered approach to data management and data sharing for the CanCO
   * **Regional Use Only** - to remain private for local analyses, which could be shared in the future for research and surveillance purposes.
 
 ## 1) Minimal Contextual Data
+_Updated: 2021-05-06_
 
 In order to meet the minimal requirements of the public sequence repositories (e.g. [NCBI](https://www.ncbi.nlm.nih.gov/), [GISAID](https://www.gisaid.org/)), a minimum contextual data package has been developed using existing community standards, and in collaboration with other national sequencing (consortia e.g. [US SPHERES](https://www.cdc.gov/coronavirus/2019-ncov/covid-data/spheres.html) and [COG-UK](https://www.cogconsortium.uk/)).
 
@@ -108,6 +110,7 @@ In addition to minimal and nationally-shared contextual data, there may be more 
 It is important to remember that prospective contextual data collection is easier and more efficient than retrospective collection, and that standardization will better enable future sharing and integration for research and surveillance.
 
 # Case Report Forms and Surveillance
+_Updated: 2021-05-06_
 
 Case report forms are the primary data collection tool for gathering information about patients at the point of sample collection (for diagnostic testing). This information includes contact details, demographic information, risks and exposures (e.g. occupational, patient settings, travel, contact with infected individuals), clinical presentation and pre-existing conditions, symptoms and outcomes, lab testing requisitions and results, and more. In order to compare the information collected in case report forms across provincial and federal jurisdictions, we gathered provincial, territorial, and national SARS-CoV-2 (COVID-19) case collection forms and cross referenced the contents. This information is being compiled into a report, available [here](https://www.genomecanada.ca/sites/default/files/2020-12-10_crf_report_.pdf), that will be shared with CPHLN members and CanCOGeN researchers to better inform discussions regarding enhanced contextual data sharing. 
  
@@ -135,7 +138,31 @@ The diagram below outlines how CanCOGeN data harmonization integrates into the d
 
 ![Dataflow Diagram - NOT FINALIZED](https://drive.google.com/uc?export=view&id=16ypFHa5jx4zDw-2___-I7O2ekn3HouOX)
 
+# International Adoption
+_Updated: 2021-05-07_
+
+The CanCOGeN contextual data specification is now being adopted and implemented around the world by the following SARS-CoV-2 sequencing initiatives, platforms, and databases:
+
+| Country | Initiative/System |  |
+| --- | --- | --- |
+| International | [PHA4GE](https://pha4ge.org/) | <img src="https://pha4ge.org/wp-content/uploads/2020/09/phage-logo-thin-blank.png" alt="PHA4GE Logo” height="50"> |
+| Australia | [Austrakka](https://www.cdgn.org.au/austrakka) | <img src="https://static1.squarespace.com/static/5e4f5b7ee8b790561bbb65e4/t/5e562f3c672e8272381dbde8/1620344874244/?format=1500w" alt="Austrakka Logo" height="50"> |
+| Canada | [DNAStack](https://www.dnastack.com/)* | <img src="https://static1.squarespace.com/static/5ea57eb1c6398826cb20f779/t/5ea5875b36c5d45a8f64f9f3/1619708580579/?format=1500w" alt="DNAStack Logo" height="50"> |
+| Canada | [National Genomic Surveillance Database](https://www.canada.ca/en/public-health/programs/national-microbiology-laboratory.html) |  |
+| Canada | [CanCOGeN VirusSeq Data Portal](https://virusseq-dataportal.ca/) | <img src="https://virusseq-dataportal.ca/images/navbar-logo.png" alt="CanCOGeN VirusSeq Data Portal Logo" height="50"> |
+| Latin America | [COV GEN Network](https://www.paho.org/en/topics/influenza/covid-19-genomic-surveillance-regional-network) | <img src="https://www.paho.org/sites/default/files/cgsrn-sars-cov-2-logo-blue-300x300.png" alt="COV GEN Network Logo" height="50"> |
+| Nigeria | [ACEGID](https://ace.aau.org/ace-1-centers/acegid/) | <img src="https://ace.aau.org/wp-content/uploads/2020/11/ACE-Logo-01.png" alt="ACEGID Logo" height="50"> |
+| South Africa | [BAOBAB LIMS](https://baobablims.org/) | <img src="https://baobablims.org/wp-content/uploads/2018/11/cropped-Baobab-LOGO.png" alt="BAOBAB LIMS Logo" height="50"> |
+| USA | [SPHERES](https://www.cdc.gov/coronavirus/2019-ncov/covid-data/spheres.html) | <img src="https://www.cdc.gov/coronavirus/2019-ncov/images/covid-data/spheres-covid.png" alt="SPHERES Logo" height="50"> |
+| USA | TOAST CDC | |
+| USA | [NCBI](https://www.ncbi.nlm.nih.gov/) | <img src="http://www.lib.berkeley.edu/BIOS/images/NCBI-Logo_sm.jpg" alt="NCBI Logo" height="50"> |
+
+_* Private Company_
+
+
+
 # Ontologizing the Specification
+_Updated: 2021-05-07_
 
 To facilitate compatibility and interoperability between disparate SARS-CoV-2 contextual datasets we are in the process of ontologizing the CanCOGeN contextual data specification. Rather than develop a new ontology, specification fields and picklist values are being integrated into the open-source [Open Biological and Biomedical Ontologies Foundry](http://www.obofoundry.org/) (OBOF) [Genomic Epidemiology Ontology](https://genepio.org/) (GenEpiO). GenEpio is an application ontology developed to describe pathogen genomic and contextual (metadata) data for the surveillance and investigation of health related epidemiological events. 
 
@@ -150,6 +177,7 @@ Once integration into GenEpiO is complete, the ontologized specification will be
 
 
 # Training and Webinars
+_Updated: 2020-12_
 
 ### ​​​​​[Tutorial Video Part 1](http://genepio.org/training/Tutorial_Part_1_DataHarmonizer.mp4)
 * **Topic:** DataHarmonizer (version 13.6)
