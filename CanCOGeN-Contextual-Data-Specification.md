@@ -170,7 +170,7 @@ _SOP = Standard Operating Procedure_
 
 ### CanCOGeN Contextual Data Curation / DataHarmonizer SOP:
 * [PDF Version 2.1](https://github.com/Public-Health-Bioinformatics/DataHarmonizer/blob/master/template/canada_covid19/SOP.pdf)
-* [Online Published Version](https://docs.google.com/document/d/e/2PACX-1vRUAWGPP44_Dlbmpx8FimS-jweA2d3KIBGsh2JgUiWzKlXT_O4gz44fCbyqqH1JAnprWsRaFHkjZMKj/pub) (latest version)
+* [Online Published Version](https://docs.google.com/document/d/e/2PACX-1vR4UkqrLaj1-9jxmrNk9mZ4S4Siim8onPHqgdXKd9m1lOroXmekClfPsXlqgFDio1rWZW7lHArSAbOg/pub) (latest version)
 
 ### CNPHI LaSER Upload SOP:
 * [Online Published Version](https://docs.google.com/document/d/e/2PACX-1vRUAWGPP44_Dlbmpx8FimS-jweA2d3KIBGsh2JgUiWzKlXT_O4gz44fCbyqqH1JAnprWsRaFHkjZMKj/pub) (latest version)
