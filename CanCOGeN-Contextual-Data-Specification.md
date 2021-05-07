@@ -15,6 +15,7 @@
 - [**Case Report Forms and Surveillance**](#case-report-forms-and-surveillance)
 - [**COVID-19 Data Harmonizer**](#covid-19-data-harmonizer)
 - [**Curation and Dataflow**](#curation-and-dataflow)
+- [**Ontologizing the Specification**](#ontologizing-the-specification)
 - [**Training and Webinars**](#training-and-webinars)
 - [**Papers and Resources**](#papers-and-resources)
 - [**Contact Information**](#contact-information)
@@ -133,6 +134,20 @@ Curation of vocabulary for required metadata fields has been prioritized, howeve
 The diagram below outlines how CanCOGeN data harmonization integrates into the data flow of laboratories that submit their own sequence data and laboratories that submit their samples to the National Microbiology Laboratory (NML).
 
 ![Dataflow Diagram - NOT FINALIZED](https://drive.google.com/uc?export=view&id=16ypFHa5jx4zDw-2___-I7O2ekn3HouOX)
+
+# Ontologizing the Specification
+
+To facilitate compatibility and interoperability between disparate SARS-CoV-2 contextual datasets we are in the process of ontologizing the CanCOGeN contextual data specification. Rather than develop a new ontology, specification fields and picklist values are being integrated into the open-source [Open Biological and Biomedical Ontologies Foundry](http://www.obofoundry.org/) (OBOF) [Genomic Epidemiology Ontology](https://genepio.org/) (GenEpiO). GenEpio is an application ontology developed to describe pathogen genomic and contextual (metadata) data for the surveillance and investigation of health related epidemiological events. 
+
+The CanCOGeN specification and field classes are being directly integrated into GenEpiO, with individual fields being implemented as instances that utilize [Linked data Modeling Language](https://genepio.org/) (LinkML) classes and relations for data and object property assertions. The use of LinkML specification augments our specification mapping efforts as LinkML is in the process of coding other standards (e.g. [GSC MIxS](https://gensc.org/projects/mixs-gsc-project/)) more precisely, and also facilitates the generation of YAML and JSON data mappings.
+
+Following [OBOF principles](http://www.obofoundry.org/principles/fp-000-summary.html), we work collaboratively with domain ontologies to obtain or request terms relevant to specification picklist values. We have worked with the following ontologies (so far):
+
+- **Ontologies we are importing classes from:** [BTO](http://www.obofoundry.org/ontology/bto.html), [ECTO](http://www.obofoundry.org/ontology/ecto.html), [ENVO](http://www.obofoundry.org/ontology/envo.html), [FOODON](http://www.obofoundry.org/ontology/foodon.html), [GAZ](http://www.obofoundry.org/ontology/gaz.html), [HP](http://www.obofoundry.org/ontology/hp.html), [NCBITaxon](http://www.obofoundry.org/ontology/ncbitaxon.html), [NCIT](http://www.obofoundry.org/ontology/ncit.html), [OBI](http://www.obofoundry.org/ontology/obi.html), [OMRSE](http://www.obofoundry.org/ontology/omrse.html), [PCO](http://www.obofoundry.org/ontology/pco.html), [PR](http://www.obofoundry.org/ontology/pr.html), [UBERON](http://www.obofoundry.org/ontology/uberon.html), and [UO](http://www.obofoundry.org/ontology/uo.html).
+- **Ontologies we are collaborating with on new domain specific classes:** [ECTO](http://www.obofoundry.org/ontology/ecto.html), [ENVO](http://www.obofoundry.org/ontology/envo.html), [OBI](http://www.obofoundry.org/ontology/obi.html), and [PCO](http://www.obofoundry.org/ontology/pco.html).
+
+Once integration into GenEpiO is complete, the ontologized specification will be assimilated in the DataHarmonizer to allow export of ontologized harmonized relational datasets into YAML or JSON formats.
+
 
 # Training and Webinars
 
