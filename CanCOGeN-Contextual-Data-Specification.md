@@ -145,7 +145,7 @@ The CanCOGeN contextual data specification is now being adopted and implemented 
 
 | Country | Initiative/System |  |
 | --- | --- | --- |
-| International | [PHA4GE](https://pha4ge.org/) | <img src="https://pha4ge.org/wp-content/uploads/2020/09/phage-logo-thin-blank.png" alt="PHA4GE Logo” height="50"> |
+| International | [PHA4GE](https://pha4ge.org/) | <img src="https://pha4ge.org/wp-content/uploads/2020/09/phage-logo-thin-blank.png" height="50"> |
 | Australia | [Austrakka](https://www.cdgn.org.au/austrakka) | <img src="https://static1.squarespace.com/static/5e4f5b7ee8b790561bbb65e4/t/5e562f3c672e8272381dbde8/1620344874244/?format=1500w" alt="Austrakka Logo" height="50"> |
 | Canada | [DNAStack](https://www.dnastack.com/)* | <img src="https://static1.squarespace.com/static/5ea57eb1c6398826cb20f779/t/5ea5875b36c5d45a8f64f9f3/1619708580579/?format=1500w" alt="DNAStack Logo" height="50"> |
 | Canada | [National Genomic Surveillance Database](https://www.canada.ca/en/public-health/programs/national-microbiology-laboratory.html) |  |
