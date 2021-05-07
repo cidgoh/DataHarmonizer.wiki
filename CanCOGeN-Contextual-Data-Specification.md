@@ -149,7 +149,7 @@ The CanCOGeN contextual data specification is now being adopted and implemented 
 | Australia | [Austrakka](https://www.cdgn.org.au/austrakka) | <img src="https://static1.squarespace.com/static/5e4f5b7ee8b790561bbb65e4/t/5e562f3c672e8272381dbde8/1620344874244/?format=1500w" alt="Austrakka Logo" height="50"> |
 | Canada | [DNAStack](https://www.dnastack.com/)* | <img src="https://static1.squarespace.com/static/5ea57eb1c6398826cb20f779/t/5ea5875b36c5d45a8f64f9f3/1619708580579/?format=1500w" alt="DNAStack Logo" height="50"> |
 | Canada | [National Genomic Surveillance Database](https://www.canada.ca/en/public-health/programs/national-microbiology-laboratory.html) |  |
-| Canada | [CanCOGeN VirusSeq Data Portal](https://virusseq-dataportal.ca/) | <img src="https://virusseq-dataportal.ca/images/navbar-logo.png" alt="CanCOGeN VirusSeq Data Portal Logo" height="50"> |
+| Canada | [VirusSeq Data Portal](https://virusseq-dataportal.ca/) | <img src="https://virusseq-dataportal.ca/images/navbar-logo.png" alt="CanCOGeN VirusSeq Data Portal Logo" height="50"> |
 | Latin America | [COV GEN Network](https://www.paho.org/en/topics/influenza/covid-19-genomic-surveillance-regional-network) | <img src="https://www.paho.org/sites/default/files/cgsrn-sars-cov-2-logo-blue-300x300.png" alt="COV GEN Network Logo" height="50"> |
 | Nigeria | [ACEGID](https://ace.aau.org/ace-1-centers/acegid/) | <img src="https://ace.aau.org/wp-content/uploads/2020/11/ACE-Logo-01.png" alt="ACEGID Logo" height="50"> |
 | South Africa | [BAOBAB LIMS](https://baobablims.org/) | <img src="https://baobablims.org/wp-content/uploads/2018/11/cropped-Baobab-LOGO.png" alt="BAOBAB LIMS Logo" height="50"> |
