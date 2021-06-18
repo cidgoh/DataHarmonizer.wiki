@@ -1,4 +1,4 @@
-# The Public Health Alliance for Genomic Epidemiology (PHA4GE)
+![The Public Health Alliance for Genomic Epidemiology (PHa4GE) - Logo](https://pha4ge.org/wp-content/uploads/2020/09/phage-logo-thin-blank.png)
 # SARS-CoV-2 Template
 
 The Public Health Alliance for Genomic Epidemiology (PHA4GE) (https://pha4ge.org) is a global coalition that is actively working to establish consensus standards, document and share best practices, improve the availability of critical bioinformatic tools and resources, and advocate for greater openness, interoperability, accessibility and reproducibility in public health microbial bioinformatics. 
