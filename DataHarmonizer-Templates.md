@@ -4,7 +4,7 @@ Spreadsheet templates are located under the **/templates/** folder, one subfolde
 | file | description |
 | --- | --- |
 | **data.tsv** | A text file containing a specification for a spreadsheet template, which handles all columns and sections of columns for the spreadsheet. This can be a direct copy of a google spreadsheet for example, for easy workgroup management of template content. |
-| **data.js** | A file containing the spreadsheet template in json format which DataHarmonizer main.html loads directly.  Run the command-line **/script/make_data.py** program within the template folder to create or update the data.js file. |
+| **data.js** | A file containing the spreadsheet template in json format which DataHarmonizer main.html loads directly.  Run the command-line **/script/make_data.py** program within the template folder to create or update the data.js file. <br /> &nbsp;&nbsp;&nbsp; Example **MacOS/Linux:** `python ../../script/make_data.py`|
 | **reference.html** | An HTML page that provides template column documentation in readable report format. The DataHarmonizer template menu system has a link to this. |
 | **reference_template.html** | An HTML formatted page template which is used by make_data.py to generate reference.html. Title, descriptive text and styling (via doc.css) can all be customized for this report.  The "{html}" search and replace expressing is all that make_data.py adjusts. There is a generic **/template/reference_template.html** that can be copied into a new template and modified. |
 | **doc.css** | An HTML style sheet (css) used to style reference.html |
