@@ -44,9 +44,10 @@ Note column field help info provided by some fields below (which includes descri
 | source | Used to name a select list field that row's select list should be replicated from.  For example, a "citizenship" select field sourced from a "country of birth" select list of countries. |
 | data status | A customizable list of additional metadata select options to include with given (select or numeric or text) input field to indicate if a value was missing, not collected, etc. Format: semicolon separated list of options. Options are also displayed in column help info. |
 | requirement | Indicates data entry recommended or required status for field, which also controls colour coding and visibility options of column header Options: "required" (header shown in yellow) or "recommended" (header shown in purple). |
-| min value | Numeric minimum value to validate numeric field entry by. |
-| max value | Numeric maximum value to validate numeric field entry by. |
+| min value | Minimum value to validate numeric or date field entry by. |
+| max value | Maximum value to validate numeric or date field entry by. |
 | capitalize | On data entry or validation, capitalize field content according to setting.  Leaves text unchanged when no value is provided.  Options: lower / UPPER / Title |
+| pattern | A regular expression to validate a field's textual content by.  Include ^ and $ start and end of line qualifiers for full string match.  Example simple email validation: ^\S+@\S+\.\S+$ |
 | description | Helpful description of what field is about. Available in column help info. |
 | guidance | Data entry guidance for a field.  Available in column help info. |
 | examples | Data entry examples. Available in column help info. |
@@ -62,7 +63,7 @@ The datatype column mentioned above accepts the following values:
 | xs:token | An XML string |
 | xs:unique | A xs:token which should be unique in a dataset. Good for validating sample identifiers for example |
 | xs:date | An XML date
-| select | A field with a pulldown menu of selection options.  Can be indented as a hierarchy. |
+| select | A field with a pulldown menu of selection options.  This will appear as a hierarchy if each selection option listed later in sheet has a parent term in the same list. |
 | multiple | A field with a popup menu allowing multiple selection/deselection of items in a given hierarchy of terms. | 
 | xs:nonNegativeInteger | An integer >= 0 |
 | xs:decimal | A decimal number |
