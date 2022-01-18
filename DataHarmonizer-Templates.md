@@ -91,6 +91,15 @@ If one simply name the "date ... unit" field to have a different suffix, like ".
 
 Code portions of this solution involve the setDateChange() function. This doesn't currently handle time precision however.
 
+### Numeric Bins
+
+Often there is a need to specify a number specifically, such as an age at time of sample collection, but at the same time offer a range of bin entries for the same datum, for data normalization between databases or for preserving privacy through aggregation.  DataHarmonizer has a mechanism for simplifying the data entry involved in such work by allowing a numeric field, such as "age", to be followed by an optional "unit" (such as a pulldown menu including "month" and "year"), followed by a select menu of numeric ranges, each of which is a string of text containing leading and tailing integers that can be parsed into the ranges that the single numeric field can be validated within.
+
+![Advanced bin functionality](https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/numeric_unit_bin.jpg)
+
+The unit field is optional, and is a bit of a hack.  If one includes "month" in it, then the numeric field entry will be multiplied by 12 (months) in order to find the right bin to fit it in.  In the future a better way of providing semantics and field connectivity will be offered.
+
+
 ### EXPORT_ fields
 
 Template specification columns that are named **EXPORT_[export format keyword]** (e.g. EXPORT_GSAID) get translated into a simple export format data structure associated with each applicable template column field in data.js.  
