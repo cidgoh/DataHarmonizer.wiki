@@ -86,7 +86,8 @@ When it is opened in DH, the dates get adjusted to match granularity:
 As well if some dates can't be matched to granularity (say month is missing but that's the granularity set) then DH will currently put an __ underscore value, e.g. "month" granularity but given date is a year 2020, then "2020-__-01" so that validation trips and user is drawn to specify the desired granularity.
 
 If one simply name the "date ... unit" field to have a different suffix, like "... precision", then the whole automatic normalization (to first day of month, or first month) process is skipped:
-![Unchanged data](https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/date_precision_unchanged_data.jpg)
+
+![Unchanged data](https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/date_precision_unchanged_data.png)
 
 Code portions of this solution involve the setDateChange() function. This doesn't currently handle time precision however.
 
