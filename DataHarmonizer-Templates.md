@@ -75,16 +75,18 @@ Often the date or date and time of an event such as sample collection is recorde
 
 The image below shows that date formatting is being normalized row-by-row to the YYYY-01-01 or YYYY-MM-01 or YYYY-MM-DD degree of precision based on other field's " precision" setting. This approach supports dates destined for database date fields, that need date comparison for order at least, and in a sense matching granularity, e.g. year entries will match perfectly, month ones will too, etc.
 
-Here is the spreadsheet data before it gets opened in DataHarmonizer:
-https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/date_precision_example_data.jpg
+Here is the spreadsheet data before it gets opened in DataHarmonizer: 
+
+![Raw data](https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/date_precision_example_data.jpg)
 
 When it is opened in DH, the dates get adjusted to match granularity:
-https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/date_precision_normalized_data.jpg
+
+![Validated data](https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/date_precision_normalized_data.jpg)
 
 As well if some dates can't be matched to granularity (say month is missing but that's the granularity set) then DH will currently put an __ underscore value, e.g. "month" granularity but given date is a year 2020, then "2020-__-01" so that validation trips and user is drawn to specify the desired granularity.
 
 If one simply name the "date ... unit" field to have a different suffix, like "... precision", then the whole automatic normalization (to first day of month, or first month) process is skipped:
-https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/date_precision_unchanged_data.jpg
+![Unchanged data](https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/date_precision_unchanged_data.jpg)
 
 Code portions of this solution involve the setDateChange() function. This doesn't currently handle time precision however.
 
@@ -100,8 +102,6 @@ If the export format keyword is listed in main.js at top in the TEMPLATES dictio
 Two additional features enable many common transform tasks:
 * A semicolon ";" symbol existing in an EXPORT_ field value will cause the source template's field value to be channeled to the multiple export fields separated by the semicolon. If an export field target is mentioned on multiple field specification rows of the template, then the values of the source fields, if any, will be concatenated into the export target field, in order (with delimiters as placeholders for any empty component values).
 * In addition, if a targeted export field is specified as a key:value pair, i.e. "[export field name]:[string]" format, then the input field value will be transformed to the given export string value. This allows conversion of values from source to export, and is pertinent to selection lists choices that vary across systems but which are semantically equivalent.
-
-***Examples to come ...***
 
 There are inevitably export data transformation cases that the above functionality can't handle.  For this custom coding in an **export.js** file is required. Documentation on this coming soon!
 
