@@ -67,7 +67,27 @@ The datatype column mentioned above accepts the following values:
 | multiple | A field with a popup menu allowing multiple selection/deselection of items in a given hierarchy of terms. | 
 | xs:nonNegativeInteger | An integer >= 0 |
 | xs:decimal | A decimal number |
-| provenance | Marks a field that when Validated, automatically receives a prefix of "DataHarmonizer provenance: vX.Y.Z" in addition to its existing content.|
+| provenance | Marks a field that when validated, automatically receives a prefix of "DataHarmonizer provenance: vX.Y.Z" in addition to its existing content.|
+
+### Date Precision
+
+Often the date or date and time of an event such as sample collection is recorded to some degree of precision.  However database date and datetime types usually don't have any formal way of incorporating that precision information.  We have provided one way of enabling precision to be specified which also causes entered dates to be normalized to some extent on loading of a dataset.  The mechanism is fairly simple: if a specification supplies an ISO 8601 date field, like "**sample collection date**" then if one also includes the same field with a " unit" suffix, i.e. "**sample collection date unit", then DH will take this as a signal to apply the following normalization mechanism:
+
+The image below shows that date formatting is being normalized row-by-row to the YYYY-01-01 or YYYY-MM-01 or YYYY-MM-DD degree of precision based on other field's " precision" setting. This approach supports dates destined for database date fields, that need date comparison for order at least, and in a sense matching granularity, e.g. year entries will match perfectly, month ones will too, etc.
+
+Here is the spreadsheet data before it gets opened in DataHarmonizer:
+https://github.com/cidgoh/DataHarmonizer/blob/master/images/widgets/date_precision_example_data.jpg
+
+When it is opened in DH, the dates get adjusted to match granularity:
+image
+
+As well if some dates can't be matched to granularity (say month is missing but that's the granularity set) then DH will currently put an __ underscore value, e.g. "month" granularity but given date is a year 2020, then "2020-__-01" so that validation trips and user is drawn to specify the desired granularity.
+
+If one simply name the "date ... unit" field to have a different suffix, like "... precision", then the whole automatic normalization (to first day of month, or first month) process is skipped:
+
+image
+
+Code portions of this solution involve the setDateChange() function. This doesn't currently handle time precision however.
 
 ### EXPORT_ fields
 
