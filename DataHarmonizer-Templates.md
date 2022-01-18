@@ -97,7 +97,7 @@ Often there is a need to specify a number specifically, such as an age at time o
 
 ![Advanced bin functionality](https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/numeric_unit_bin.jpg)
 
-The unit field is optional, and is a bit of a hack.  If one includes "month" in it, then the numeric field entry will be multiplied by 12 (months) in order to find the right bin to fit it in.  In the future a better way of providing semantics and field connectivity will be offered.
+The key to activating this functionality is in the field names.  Given a field name "X", having special field names "X unit", and "X bin" will trigger this function. The unit field is optional, and is a bit of a hack.  If one includes "month" in it, then the numeric field entry will be multiplied by 12 (months) in order to find the right bin to fit it in.  In the future a better way of providing semantics and field connectivity will be offered.
 
 
 ### EXPORT_ fields
