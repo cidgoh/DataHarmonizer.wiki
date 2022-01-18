@@ -93,7 +93,7 @@ Code portions of this solution involve the setDateChange() function. This doesn'
 
 ### Numeric Bins
 
-Often there is a need to specify a number specifically, such as an age at time of sample collection, but at the same time offer a range of bin entries for the same datum, for data normalization between databases or for preserving privacy through aggregation.  DataHarmonizer has a mechanism for simplifying the data entry involved in such work by allowing a numeric field, such as "age", to be followed by an optional "unit" (such as a pulldown menu including "month" and "year"), followed by a select menu of numeric ranges, each of which is a string of text containing leading and tailing integers that can be parsed into the ranges that the single numeric field can be validated within.
+Often there is a need to specify a number specifically, such as an age at time of sample collection, but at the same time offer a range of bin entries for the same datum, for data normalization between databases or for preserving privacy through aggregation.  DataHarmonizer has a mechanism for simplifying the data entry involved in such work by allowing a numeric field, such as "age", to be followed by an optional "unit" (such as a pulldown menu including "month" and "year"), followed by a select menu of numeric ranges, each of which is a string of text containing leading and tailing integers that can be parsed into the ranges that the single numeric field can be validated within. **On dataset load, and on data entry, the bin will be updated in accordance with the numeric field and unit field entries automatically**.
 
 ![Advanced bin functionality](https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/numeric_unit_bin.jpg)
 
