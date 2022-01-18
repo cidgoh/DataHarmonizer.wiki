@@ -76,16 +76,15 @@ Often the date or date and time of an event such as sample collection is recorde
 The image below shows that date formatting is being normalized row-by-row to the YYYY-01-01 or YYYY-MM-01 or YYYY-MM-DD degree of precision based on other field's " precision" setting. This approach supports dates destined for database date fields, that need date comparison for order at least, and in a sense matching granularity, e.g. year entries will match perfectly, month ones will too, etc.
 
 Here is the spreadsheet data before it gets opened in DataHarmonizer:
-https://github.com/cidgoh/DataHarmonizer/blob/master/images/widgets/date_precision_example_data.jpg
+https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/date_precision_example_data.jpg
 
 When it is opened in DH, the dates get adjusted to match granularity:
-image
+https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/date_precision_normalized_data.jpg
 
 As well if some dates can't be matched to granularity (say month is missing but that's the granularity set) then DH will currently put an __ underscore value, e.g. "month" granularity but given date is a year 2020, then "2020-__-01" so that validation trips and user is drawn to specify the desired granularity.
 
 If one simply name the "date ... unit" field to have a different suffix, like "... precision", then the whole automatic normalization (to first day of month, or first month) process is skipped:
-
-image
+https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/date_precision_unchanged_data.jpg
 
 Code portions of this solution involve the setDateChange() function. This doesn't currently handle time precision however.
 
