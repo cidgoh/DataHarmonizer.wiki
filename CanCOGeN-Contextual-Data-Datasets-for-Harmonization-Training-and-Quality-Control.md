@@ -1,6 +1,7 @@
 Harmonizing contextual data to a data standard can be challenging when your original dataset contains different data structures. Examples of harmonized data can help demonstrate expectations and how to troubleshoot data transformations. Below are a series of mock datasets intended to aid in data harmonization training and quality control using the DataHarmonizer for implementing the CanCOGeN SARS-CoV-2 contextual data standard.
 
 
+
 **“Gold Standard Dataset”**
 
 The “Gold Standard Dataset” provides examples of well-structured information in required, as well as commonly filled optional fields. 
@@ -8,11 +9,13 @@ Usage: This dataset is ideal for testing a new software install or making sure s
 [Find the Gold Standard Dataset here.](https://docs.google.com/spreadsheets/d/1OtAoPAPXItVmF_dNTdCGmbSwOTODcMvt/edit?usp=sharing&ouid=103012324358703221637&rtpof=true&sd=true)
 
 
+
 **“Common Errors Dataset”**
 
 The “Common Errors Dataset” was designed to contain errors commonly encountered by curators, which address issues such as missing information, incorrectly formatted dates, non-ideal “purpose of sequencing” tags, incorrectly used picklists and null values (e.g. wrong terms, capitalization differences), information in the wrong cells, etc. Most errors will be flagged upon validation, but there are some that require identification by the data provider/curator. 
 Usage: This dataset is ideal for evaluating how version changes to the DataHarmonizer may affect laboratory processes, as well as for operator proficiency testing.
 [Find the Common Errors Dataset here.](https://docs.google.com/spreadsheets/d/1_aOmbd7tiNsEM3azOVra1NS8-kGmTc3P/edit?usp=sharing&ouid=103012324358703221637&rtpof=true&sd=true)
+
 
 
 **“Scenarios Dataset”**
