@@ -83,7 +83,7 @@ When it is opened in DH, the dates get adjusted to match granularity:
 
 ![Validated data](https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/date_precision_normalized_data.jpg)
 
-As well if some dates can't be matched to granularity (say month is missing but that's the granularity set) then DH will currently put an "_" underscore value in appropriate position in date so that validation trips and user is drawn to specify the desired granularity. For example if "month" is granularity unit, but given date is just year "2020", then entry will be converted to "2020-_-01", thus triggering validation error.
+As well if some dates can't be matched to granularity (say month is missing but that's the granularity set) then DH will currently put an "\_\_" underscore value in appropriate position in date so that validation trips and user is drawn to specify the desired granularity. For example if "month" is granularity unit, but given date is just year "2020", then entry will be converted to "2020-\_\_-01", thus triggering validation error.
 
 If one simply name the "date ... unit" field to have a different suffix, like "... precision", then the whole automatic normalization (to first day of month, or first month) process is skipped:
 
