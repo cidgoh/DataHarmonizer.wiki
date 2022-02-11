@@ -44,8 +44,8 @@ Note column field help info provided by some fields below (which includes descri
 | source | Used to name a select list field that row's select list should be replicated from.  For example, a "citizenship" select field sourced from a "country of birth" select list of countries. |
 | data status | A customizable list of additional metadata select options to include with given (select or numeric or text) input field to indicate if a value was missing, not collected, etc. Format: semicolon separated list of options. Options are also displayed in column help info. |
 | requirement | Indicates data entry recommended or required status for field, which also controls colour coding and visibility options of column header Options: "required" (header shown in yellow) or "recommended" (header shown in purple). |
-| min value | Minimum value to validate numeric or date field entry by. |
-| max value | Maximum value to validate numeric or date field entry by. |
+| min value | Minimum value to validate numeric or date field entry by. See max value description for special {term} substitution tests.|
+| max value | Maximum value to validate numeric or date field entry by. For both min and max value, a special "{today}" entry will on validation have entered date compare to the current day.  For max value, if date is after current day, validation will fail.  Similarly, one can test against another field's date content by entering {date field name} i.e. a date field name in set brackets, and this field's entry will be validated as greater or less than given field's value, if any. |
 | capitalize | On data entry or validation, capitalize field content according to setting.  Leaves text unchanged when no value is provided.  Options: lower / UPPER / Title |
 | pattern | A regular expression to validate a field's textual content by.  Include ^ and $ start and end of line qualifiers for full string match.  Example simple email validation: ^\S+@\S+\.\S+$ |
 | description | Helpful description of what field is about. Available in column help info. |
