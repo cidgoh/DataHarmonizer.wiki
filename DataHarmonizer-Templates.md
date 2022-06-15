@@ -2,11 +2,13 @@ _This documentation is for DataHarmonizer version 1.0.0 and later.  For version 
 
 ## DataHarmonizer LinkML Template file structure
 
-DataHarmonizer provides spreadsheet data entry and validation templates as defined by [LinkML schemas](https://linkml.io/).  It doesn't implement all of LinkML's functionality but it covers parts pertinent to tabular data management.  DataHarmonizer's **/templates/** folder contains individual folders, each dedicated to serving up the templates specified in its schema.js file, which is a browser-loadable javascript version of the native LinkML schema.yaml file in the same folder. (DataHarmonizer can't read a LinkML in its native YAML format and still run as a webserver-less browser app).  Consequently there is a build process involved - the command line [/script/linkml.py](https://github.com/cidgoh/DataHarmonizer/blob/master/script/linkml.py) python script is required to generate a schema.js file from a source schema.yaml file. With a terminal window open on a particular template directory,
+DataHarmonizer provides spreadsheet data entry and validation templates as defined by [LinkML schemas](https://linkml.io/).  It doesn't implement all of LinkML's functionality but it covers parts pertinent to tabular data management.  DataHarmonizer's **/templates/** folder contains individual folders, each dedicated to serving up the templates specified in its **schema.js* file, which is a browser-loadable javascript version of the native LinkML **schema.yaml** file in the same folder. schema.js provides DataHarmonizer with all the textual, datatype and other information used to compose each section and column of a user-editable spreadsheet.
+
+There is a build process involved - the command line [/script/linkml.py](https://github.com/cidgoh/DataHarmonizer/blob/master/script/linkml.py) python script is required to generate a **schema.js** file from a source **schema.yaml** file.  (DataHarmonizer can't read a LinkML in its native YAML format and still run as a webserver-less browser app, hence this build step).  With a terminal window open on a particular template directory,
 
 `> python3 ../../script/linkml.py -i schema.yaml`
 
-will generate a **schema.js** file in the same directory.  Note the script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script will create a **/template/menu.js** script if needed, and will then augment or update the list of templates it contains with the one being generated.
+will generate a **schema.js** file in the same directory.  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script will create a **/template/menu.js** script if needed, and will then augment or update the list of templates it contains with the schema templates being generated.
 
 A LinkML **schema.yaml** file can be maintained directly with a text editor or some other editing tool, but we have also allowed it to be generated as a function of a few other tabular files, making it easy to maintain via team editable Google Sheets for example. To do this, three files are required:
 
@@ -14,7 +16,7 @@ A LinkML **schema.yaml** file can be maintained directly with a text editor or s
 - "schema_slots.tsv", a tab delimited text file for specifying templates and their fields (LinkML classes and their slots).
 - "schema_enums.tsv", a tab delimited text file for specifying categorical pick lists that a field might require.
 
-Examples of the schema_slots.tsv and schema_enums.tsv files are included in this [table of viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGen-slots and CanCOGen-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's schema_slots.tsv and schema_enums.tsv files.
+Examples of the schema_slots.tsv and schema_enums.tsv files are included in this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGen-slots and CanCOGen-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's schema_slots.tsv and schema_enums.tsv files.
 
 To generate **schema.yaml** from the above, run this in the template's directory:
 
@@ -35,11 +37,9 @@ Each templates/ subfolder typically includes:
 | **schema_slots.tsv** | Optional. A list of all classes (templates) and their slot definition parts (fields). |
 | **schema_enums.tsv** | Optional. A list of all categorical selection lists used by the schema's slots. |
 
+## schema.yaml structure
 
-
-**schema.yaml** class slots (template columns) provide DataHarmonizer with all the textual, datatype and other information used to compose each column of a user-editable spreadsheet. This file can be a bit delicate in terms of certain character content:
-
-## Template schema.yaml (and schema_core.yaml) require a "dh_interface" class that all templates are children of:
+Template schema.yaml (and schema_core.yaml) require a "dh_interface" class that all templates are children of:
 
   dh_interface:
     name: dh_interface
