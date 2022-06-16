@@ -10,6 +10,12 @@ There is a build process involved - the command line [/script/linkml.py](https:/
 
 will generate a **schema.js** file in the same directory.  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script will create a **/template/menu.js** script if needed, and will then augment or update the list of templates it contains with the schema templates being generated.
 
+Note, if you want to validate a hand-edited schema.yaml from LinkML's perspective, you can use the gen_yaml program that is provided with LinkML runtime:
+
+`> gen_yaml schema.yaml`
+
+will indicate whether schema.yaml is in good shape, testing a few things that the linkml.py script itself doesn't check. However, the error reporting if there is a problem can be very cryptic.
+
 ## Template folder file overview
 
 Each templates/ subfolder typically includes:
@@ -25,7 +31,7 @@ Each templates/ subfolder typically includes:
 | **schema_slots.tsv** | Optional. A list of all classes (templates) and their slot definition parts (fields). |
 | **schema_enums.tsv** | Optional. A list of all categorical selection lists used by the schema's slots. |
 
-* For all the .tsv and .yaml files, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
+For all the .tsv and .yaml files, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
 
 ## Building schema.yaml via field and picklist tables
 
@@ -35,7 +41,7 @@ A LinkML **schema.yaml** file can be maintained directly with a text editor or s
 - **schema_slots.tsv**, a tab delimited text file for specifying templates and their fields (LinkML classes and their slots).
 - **schema_enums.tsv**, a tab delimited text file for specifying categorical pick lists that a field might require.
 
-The schema_slots.tsv and schema_enums.tsv file's first row contains LinkML slot names or DataHarmonizer friendly variants.  Ensure that the field content of schema_slots.tsv and schema_enums.tsv does not have extra carriage returns or line feeds - or spaces instead of tabs - as these likely will cause errors in the tabular_to_schema.py script.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return was copied over from in content of a spreadsheet cell text value.
+The schema_slots.tsv and schema_enums.tsv files' first row contains LinkML slot names or DataHarmonizer friendly variants.  Ensure that the field content of these files does not have extra carriage returns or line feeds - or spaces instead of tabs - as these likely will cause errors in the tabular_to_schema.py script.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return was copied over from in content of a spreadsheet cell text value.
 
 Examples of the Google Sheets sources for schema_slots.tsv and schema_enums.tsv files are in tabs of this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGeN-slots and CanCOGeN-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's [schema_slots.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_slots.tsv) and [schema_enums.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_enums.tsv) files, which are then processed along with [schema_core.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_core.yaml) to create [schema.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema.yaml)
 
@@ -131,7 +137,43 @@ _The old DataHarmonizer <= 0.15.5 had some data types that are now handled as pr
 * **xs:token**: Usually replaced by type **WhitespaceMinimizedString**
 * **xs:date**: Replaced by type **date**
 
-## A slot's range and any_of properties
+## A slot's key properties
+
+The **specimen collector sample ID** slot below shows a typical template field specification.  
+
+* **title** gets displayed in the first row of spreadsheet column; 
+* **name** is optional but may supply the database field name, if different from the title.
+* **description**, comments, and examples** properties and a few other properties get echoed in column display information when double-clicking on column header, and are also echoed in the Help menu "Reference Guide". 
+  * The **examples** property is an array of values which are displayed as a bulleted list.
+* **slot_uri** is an ontology id or URI that provides a unique semantic web identifier for this slot. (Was Ontology ID in DH <= v0.15.5
+* **range** or **any_of** structure of ranges indicate the kind of data this slot holds.
+* **required** if true means this field requires data value
+* **recommended** if true means this field is suggested for data entry but this is not required.
+* **exact_mappings** is a structure indicating which external database fields this slot's content could be exported to.
+
+```
+  specimen collector sample ID:
+    name: specimen collector sample ID
+    title: specimen collector sample ID
+    description: The user-defined name for the sample.
+    comments: Every Sample ID from a single submitter must be unique. It can have
+      any format, but we suggest that you make it concise, unique and consistent within
+      your lab, and as informative as possible.
+    examples:
+    - value: prov_rona_99
+    slot_uri: GENEPIO:0001123
+    range: WhitespaceMinimizedString
+    required: true
+    exact_mappings:
+    - GISAID:Sample ID given by the sample provider
+    - GISAID:Sample ID given by the submitting laboratory
+    - NCBI_BIOSAMPLE:sample_name
+    - NCBI_SRA:sample_name
+    - NCBI_Genbank:sample_name
+    - NCBI_Genbank_source_modifiers:Sequence_ID
+```
+
+### Slot range and any_of properties
 
 In the LinkML schema, slots can describe elemental data entry fields, including those that capture numbers, dates, strings, or categorical values.  Alternately, a slot might contain more complex data structures such as value + unit combinations.  Each slot can have one or more ranges specified that supply a field type or complex structure reference.  If a slot has only one range data type, such as "decimal", that will be found in its "range" property.  
 
@@ -139,41 +181,11 @@ If a slot has multiple range possibilities, each range will be listed in an "**a
 
 ```
   sample collected by:
-    name: sample collected by
-    title: sample collected by
-    description: The name of the organization with which the sample collector is affiliated.
-    comments: The name of the agency should be written out in full, (with minor exceptions)
-      and be consistent across multiple submissions.
-    examples:
-    - value: Public Health Agency of Canada
-    slot_uri: GENEPIO:0001153
+    ...
     any_of:
     - range: WhitespaceMinimizedString
     - range: null value menu
 ```
-
-### Template field (slot) specification :
-
-Note column field help info provided by some fields below, which includes description, guidance (comments), and examples, is available when user double clicks on column header.
-
-| field | description |
-| --- | --- |
-| Ontology ID | Optional ontology term identifier, if available, for the column field or select value.  Can be a long purl, or in short form as prefix:ID, which the robot command can handle if it is in this OBO Foundry friendly [list](https://github.com/ontodev/robot/blob/master/robot-core/src/main/resources/obo_context.jsonld).|
-| parent class | A textual name which is a section name for a spreadsheet column, or parent term of a select list item |
-| label | 1) The name of a section - if the term has no parent class; 2) the name of a column field / header, if the parent class is a section; 3) the label of a select field value.|
-| datatype | The acceptable data entry type for this field.  See datatypes below.|
-| source | Used to name a select list field that row's select list should be replicated from.  For example, a "citizenship" select field sourced from a "country of birth" select list of countries. |
-| data status | A customizable list of additional metadata select options to include with given (select or numeric or text) input field to indicate if a value was missing, not collected, etc. Format: semicolon separated list of options. Options are also displayed in column help info. |
-| requirement | Indicates data entry recommended or required status for field, which also controls colour coding and visibility options of column header Options: "required" (header shown in yellow) or "recommended" (header shown in purple). |
-| min value | Minimum value to validate numeric or date field entry by. See max value description for special {term} substitution tests.|
-| max value | Maximum value to validate numeric or date field entry by. For both min and max value, a special "{today}" entry will on validation have entered date compare to the current day.  For max value, if date is after current day, validation will fail.  Similarly, one can test against another field's date content by entering {date field name} i.e. a date field name in set brackets, and this field's entry will be validated as greater or less than given field's value, if any. |
-| capitalize | On data entry or validation, capitalize field content according to setting.  Leaves text unchanged when no value is provided.  Options: lower / UPPER / Title |
-| pattern | A regular expression to validate a field's textual content by.  Include ^ and $ start and end of line qualifiers for full string match.  Example simple email validation: ^\S+@\S+\.\S+$ |
-| description | Helpful description of what field is about. Available in column help info. |
-| guidance | Data entry guidance for a field.  Available in column help info. |
-| examples | Data entry examples. Available in column help info. |
-| EXPORT_[export format keyword] | Any field that begins with "EXPORT_" prefix supplies information about an [export format keyword] format that DataHarmonizer can export the template's data to. Details below. |
-| remaining fields ... | DataHarmonizer does not use any other fields, but template managers may include them for the robot .owl output content or other purposes. |
 
 ### Datatype
 
@@ -219,6 +231,29 @@ Often there is a need to specify a number specifically, such as an age at time o
 ![Advanced bin functionality](https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/numeric_unit_bin.jpg)
 
 The key to activating this functionality is in the field names.  Given a field name "X", having special field names "X unit", and "X bin" will trigger this function. The unit field is optional, and is a bit of a hack.  If one includes "month" in it, then the numeric field entry will be multiplied by 12 (months) in order to find the right bin to fit it in.  In the future a better way of providing semantics and field connectivity will be offered.
+
+
+### Template field (slot) specification :
+
+Note column field help info provided by some fields below, which includes description, guidance (comments), and examples, is available when user double clicks on column header.
+
+| field | description |
+| --- | --- |
+| parent class | A textual name which is a section name for a spreadsheet column, or parent term of a select list item |
+| label | 1) The name of a section - if the term has no parent class; 2) the name of a column field / header, if the parent class is a section; 3) the label of a select field value.|
+| datatype | The acceptable data entry type for this field.  See datatypes below.|
+| source | Used to name a select list field that row's select list should be replicated from.  For example, a "citizenship" select field sourced from a "country of birth" select list of countries. |
+| data status | A customizable list of additional metadata select options to include with given (select or numeric or text) input field to indicate if a value was missing, not collected, etc. Format: semicolon separated list of options. Options are also displayed in column help info. |
+| requirement | Indicates data entry recommended or required status for field, which also controls colour coding and visibility options of column header Options: "required" (header shown in yellow) or "recommended" (header shown in purple). |
+| min value | Minimum value to validate numeric or date field entry by. See max value description for special {term} substitution tests.|
+| max value | Maximum value to validate numeric or date field entry by. For both min and max value, a special "{today}" entry will on validation have entered date compare to the current day.  For max value, if date is after current day, validation will fail.  Similarly, one can test against another field's date content by entering {date field name} i.e. a date field name in set brackets, and this field's entry will be validated as greater or less than given field's value, if any. |
+| capitalize | On data entry or validation, capitalize field content according to setting.  Leaves text unchanged when no value is provided.  Options: lower / UPPER / Title |
+| pattern | A regular expression to validate a field's textual content by.  Include ^ and $ start and end of line qualifiers for full string match.  Example simple email validation: ^\S+@\S+\.\S+$ |
+| description | Helpful description of what field is about. Available in column help info. |
+| guidance | Data entry guidance for a field.  Available in column help info. |
+| examples | Data entry examples. Available in column help info. |
+| EXPORT_[export format keyword] | Any field that begins with "EXPORT_" prefix supplies information about an [export format keyword] format that DataHarmonizer can export the template's data to. Details below. |
+| remaining fields ... | DataHarmonizer does not use any other fields, but template managers may include them for the robot .owl output content or other purposes. |
 
 
 ### EXPORT_ fields
