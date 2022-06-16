@@ -269,18 +269,18 @@ There are inevitably export data transformation cases that the above functionali
 
 ## Testing and using templates
 
-A number of templates are hard-coded into the DataHarmonizer menu system (see TEMPLATE dictionary at top of main.js), but one can load a template that is not in the menu by using the following URL pattern with "template" parameter:
+A number of templates are hard-coded into the DataHarmonizer menu system (see templates/menu.js), but one can load a template that is not in the menu by using the following URL pattern with "template" parameter:
 
-    //[path to DataHarmonizer app folder]/DataHarmonizer/main.html?template=[template folder name]
+    //[path to DataHarmonizer app folder]/DataHarmonizer/main.html?template=[template folder name]/[template name]
 
 For example, local file reference
 
-    file:///Users/[path to DataHarmonizer app folder]/DataHarmonizer/main.html?template=gisaid 
+    file:///Users/[path to DataHarmonizer app folder]/DataHarmonizer/main.html?template=gisaid/GISAID
 
 or web URL
 
-    http://genepio.org/DataHarmonizer/main.html?template=gisaid 
+    http://genepio.org/DataHarmonizer/main.html?template=gisaid/GISAID
 
-can be used to access the GISAID template (currently in ALPHA version) in the DataHarmonizer /template/gisaid/ folder. 
+can be used to access the GISAID template in the DataHarmonizer /template/gisaid/ folder. 
 
 This enables development and use of customized or new templates.
