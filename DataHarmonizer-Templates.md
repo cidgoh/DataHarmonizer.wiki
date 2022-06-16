@@ -27,7 +27,7 @@ Each templates/ subfolder typically includes:
 
 * For all the .tsv and .yaml files, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
 
-## Managing schema.yaml via a table of fields and a table of picklists
+## Building schema.yaml via field and picklist tables
 
 A LinkML **schema.yaml** file can be maintained directly with a text editor or some other editing tool, but we have also allowed it to be generated as a function of a few other tabular files, making it easier to maintain via team editable Google Sheets for example. To do this, three files are required:
 
@@ -35,22 +35,27 @@ A LinkML **schema.yaml** file can be maintained directly with a text editor or s
 - **schema_slots.tsv**, a tab delimited text file for specifying templates and their fields (LinkML classes and their slots).
 - **schema_enums.tsv**, a tab delimited text file for specifying categorical pick lists that a field might require.
 
-* The schema_slots.tsv and schema_enums.tsv file's first row contains LinkML slot names or DataHarmonizer friendly variants.
-* Ensure that the field content of schema_slots.tsv and schema_enums.tsv does not have extra carriage returns or line feeds - or spaces instead of tabs - as these likely will cause errors in the tabular_to_schema.py script.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return is in content of a spreadsheet cell text value.
+The schema_slots.tsv and schema_enums.tsv file's first row contains LinkML slot names or DataHarmonizer friendly variants.  Ensure that the field content of schema_slots.tsv and schema_enums.tsv does not have extra carriage returns or line feeds - or spaces instead of tabs - as these likely will cause errors in the tabular_to_schema.py script.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return is in content of a spreadsheet cell text value.
 
-Examples of the Google Sheets sources for schema_slots.tsv and schema_enums.tsv files are in tabs of this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGeN-slots and CanCOGeN-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's schema_slots.tsv and schema_enums.tsv files, which are then processed along with [schema_core.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_core.yaml) to create [schema.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema.yaml)
+Examples of the Google Sheets sources for schema_slots.tsv and schema_enums.tsv files are in tabs of this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGeN-slots and CanCOGeN-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's [schema_slots.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_slots.tsv) and [schema_enums.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_enums.tsv) files, which are then processed along with [schema_core.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_core.yaml) to create [schema.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema.yaml)
 
-To generate **schema.yaml** from the above, run this in the template's directory:
+To generate or refresh **schema.yaml** from the above, run this in the template's directory:
 
 `> python3 ../../script/tabular_to_schema.py`
 
 ## schema_core.yaml structure
 
-The **schema_core.yaml** file (which contains the top-level of schema.yaml) contains all possible templates for that folder, and supporting information. In the example file below, the schema has a generic "example.com" resolvable URI; a name and description for the schema; an imports section that specifically specifies LinkML built-in data types such as decimal and date; a list of prefixes that may occur in ontology term references, and objects containing dictionaries of classes (templates), slots (fields), enumerations (pick lists), types (datatypes), and settings (search & replace key / values). 
+The **schema_core.yaml** file, which is imported into the top-level of schema.yaml, contains a list of all possible templates for that folder, and supporting information. In the example file below, the schema has:
 
-Of special note: DataHarmonizer will add a schema class as data collection templates to its menu system if it finds that the class has an "**is_a**" relationship to the special "**dh_interface**" class, as shown below. 
+* a generic "example.com" resolvable URI
+* a name and description for the schema; 
+* an imports section that specifically specifies LinkML built-in data types such as decimal and date
+* a list of prefixes that may occur in ontology or other term IRI references
+* and objects containing dictionaries of classes (templates), slots (fields), enumerations (pick lists), types (datatypes), and settings (search & replace key / values). 
 
-This is the schema_core.yaml file for the "CanCOGeN Covid-19" schema as a whole, with one "CanCOGeN Covid-19" class (template) which DataHarmonizer will show in its menu system:
+Of special note: DataHarmonizer will add each schema class as a template to its menu system if it finds that the class has an "**is_a**" relationship to the special "**dh_interface**" class, as shown below. 
+
+This is the schema_core.yaml file for the "CanCOGeN Covid-19" schema as a whole, with one "CanCOGeN Covid-19" class (template) which DataHarmonizer will show in its menu system.  The slots and enums object essentially get filled in later with schema_slots.tsv and schema_enums.tsv respectively:
 
 ```
 id: https://example.com/CanCOGeN_Covid-19
@@ -91,7 +96,14 @@ id: https://example.com/CanCOGeN_Covid-19
       lower_case: "[a-z\\W\\d_]*"
 ```
 
-The types object should include the **WhitespaceMinimizedString** shown above, which translates to the XML xsd:token data type, so that slots (fields) can reference it as their "range" or data type value in the case where a field needs to store a string in a tab or comma separated tabular dataset field.
+## Data Types
+
+The data types available for a slot to reference and which control user interface functionality for the slot/field are listed in the schema.js **types** object, which if not manually edited, is created as a combination of the schema_core.yaml import of linkml:types, as well as any custom types it lists.
+
+The **types** object should include the **WhitespaceMinimizedString** shown above, which translates to the XML xsd:token data type. This enables slots that hold strings to use it as their range in the case where a string field is stored in a tab or comma separated tabular dataset field.
+
+The **Provenance** type is a special data type which, on validation, inserts or overwrites a "DataHarmonizer provenance: vX.Y.Z" string as content for each row to indicate which version of DataHarmonizer has done the validation. (In the future this may also take on the version of the template, and other information).
+ 
 Additional types, imported via linkml.py, include:
 
 | type | description | XML equivalent |
@@ -111,8 +123,28 @@ Additional types, imported via linkml.py, include:
 | objectidentifier | A URI or CURIE that represents an object in the model. Used for inheritence and type checking | shex:iri |
 | nodeidentifier | A URI, CURIE or BNODE that represents a node in a model. | shex:nonLiteral |
 
+## A slot's range and any_of properties
 
-### Template specification columns:
+In the LinkML schema, slots can describe elemental data entry fields, including those that capture numbers, dates, strings, or categorical values.  Alternately, a slot might contain more complex data structures such as value + unit combinations.  Each slot can have one or more ranges specified that supply a field type or complex structure reference.  If a slot has only one range data type, such as "decimal", that will be found in its "range" property.  
+
+If a slot has multiple range possibilities, each range will be listed in an "**any_of**" property's list. For example the "sample collected by" slot below has an "any_of" list of ranges containing "WhitespaceMinimizedString" and a "null value menu", thus allowing a free text entry, but also a menu of metadata values like "Missing", "Not Collected", "Restricted Access", etcetera :
+
+```
+  sample collected by:
+    name: sample collected by
+    title: sample collected by
+    description: The name of the organization with which the sample collector is affiliated.
+    comments: The name of the agency should be written out in full, (with minor exceptions)
+      and be consistent across multiple submissions.
+    examples:
+    - value: Public Health Agency of Canada
+    slot_uri: GENEPIO:0001153
+    any_of:
+    - range: WhitespaceMinimizedString
+    - range: null value menu
+```
+
+### Template field (slot) specification :
 
 Note column field help info provided by some fields below, which includes description, guidance (comments), and examples, is available when user double clicks on column header.
 
