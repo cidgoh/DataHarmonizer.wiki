@@ -10,19 +10,70 @@ There is a build process involved - the command line [/script/linkml.py](https:/
 
 will generate a **schema.js** file in the same directory.  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script will create a **/template/menu.js** script if needed, and will then augment or update the list of templates it contains with the schema templates being generated.
 
-A LinkML **schema.yaml** file can be maintained directly with a text editor or some other editing tool, but we have also allowed it to be generated as a function of a few other tabular files, making it easy to maintain via team editable Google Sheets for example. To do this, three files are required:
+## Managing schema.yaml via a table of fields and a table of picklists
 
-- "schema_core.yaml" for specifying the necessary parts of a LinkML schema as a whole
-- "schema_slots.tsv", a tab delimited text file for specifying templates and their fields (LinkML classes and their slots).
-- "schema_enums.tsv", a tab delimited text file for specifying categorical pick lists that a field might require.
+A LinkML **schema.yaml** file can be maintained directly with a text editor or some other editing tool, but we have also allowed it to be generated as a function of a few other tabular files, making it easier to maintain via team editable Google Sheets for example. To do this, three files are required:
 
-Examples of the schema_slots.tsv and schema_enums.tsv files are included in this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGen-slots and CanCOGen-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's schema_slots.tsv and schema_enums.tsv files.
+- **schema_core.yaml** for specifying the necessary parts of a LinkML schema as a whole
+- **schema_slots.tsv**, a tab delimited text file for specifying templates and their fields (LinkML classes and their slots).
+- **schema_enums.tsv**, a tab delimited text file for specifying categorical pick lists that a field might require.
+
+Examples of the Google Sheets sources for schema_slots.tsv and schema_enums.tsv files are in tabs of this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGeN-slots and CanCOGeN-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's schema_slots.tsv and schema_enums.tsv files, which are then processed with [schema_core.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_core.yaml) to create [schema.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema.yaml)
 
 To generate **schema.yaml** from the above, run this in the template's directory:
 
 `> python3 ../../script/tabular_to_schema.py`
 
-## Template folder contents
+## schema_core.yaml structure
+
+The **schema_core.yaml** file (which contains the top-level of schema.yaml) require a "dh_interface" class that all templates are children of. In the example file below, the schema has a generic "example.com" id; a name and description for the schema; an imports section that (eventually via linkml.py) brings in LinkML built-in data types such as decimal and date; a list of prefixes that may occur in ontology term references, and objects containing dictionaries of classes (templates), slots (fields), enumerations (pick lists), types (datatypes), and settings (search & replace key / values). This is the schema_core.yaml file for the CanCOGeN Covid-19 specification:
+
+```
+id: https://example.com/CanCOGeN_Covid-19
+    name: CanCOGeN_Covid-19
+    description: ""
+    imports:
+      - "linkml:types"
+    prefixes:
+      linkml: "https://w3id.org/linkml/"
+      GENEPIO: "http://purl.obolibrary.org/obo/GENEPIO_"
+    classes:
+      dh_interface:
+        name: dh_interface
+        description: "A DataHarmonizer interface"
+        from_schema: https://example.com/CanCOGeN_Covid-19
+      "CanCOGeN Covid-19":
+        name: "CanCOGeN Covid-19"
+        description: Canadian specification for Covid-19 clinical virus biosample data gathering
+        is_a: dh_interface
+    slots: {}
+    enums: {}
+    types:
+      WhitespaceMinimizedString:
+        name: "WhitespaceMinimizedString"
+        typeof: string
+        description: "A string that has all whitespace trimmed off of beginning and end, and all internal whitespace segments reduced to single spaces. Whitespace includes #x9 (tab), #xA (linefeed), and #xD (carriage return)."
+        base: str
+        uri: xsd:token
+      Provenance:
+        name: "Provenance"
+        typeof: string
+        description: "A field containing a DataHarmonizer versioning marker. It is issued by DataHarmonizer when validation is applied to a given row of data."
+        base: str
+        uri: xsd:token
+    settings:
+      Title_Case: "(((?<=\\b)[^a-z\\W]\\w*?|[\\W])+)"
+      UPPER_CASE: "[A-Z\\W\\d_]*"
+      lower_case: "[a-z\\W\\d_]*"
+```
+
+Of special note: DataHarmonizer will interpret a schema class as data collection templates to include in its menu system if it finds that  the class has an "is_a" relationship to the special "dh_interface" class, as shown above. 
+
+Also, the types object should include the WhitespaceMinimizedString shown above, so that slots (fields) can reference it as their "range" or datatype value in the case where a field needs to store a string that fits in tab or comma separated tabular datasets.
+
+
+
+## Template folder file review
 
 Each templates/ subfolder typically includes:
 
@@ -37,37 +88,14 @@ Each templates/ subfolder typically includes:
 | **schema_slots.tsv** | Optional. A list of all classes (templates) and their slot definition parts (fields). |
 | **schema_enums.tsv** | Optional. A list of all categorical selection lists used by the schema's slots. |
 
-## schema.yaml structure
-
-Template schema.yaml (and schema_core.yaml) require a "dh_interface" class that all templates are children of:
-
-  dh_interface:
-    name: dh_interface
-    description: A DataHarmonizer interface
-    from_schema: https://example.com/CanCOGeN_Covid-19
-  CanCOGeN Covid-19:
-    name: CanCOGeN Covid-19
-    description: Canadian specification for Covid-19 clinical virus biosample data
-      gathering
-    is_a: dh_interface
-
-
-
-
-
-* Ensure that column fields of data.tsv don't have extra carriage returns as these likely will cause errors by make_data.py in converting to data.js json file. These can be detected when viewing data.tsv by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return is in content of a spreadsheet cell text value.
+* Ensure that column fields of schema_slots.tsv and schema_enums.tsv don't have extra carriage returns or line feeds - or spaces instead of tabs - as these likely will cause errors in the tabular_to_schema.py script.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return is in content of a spreadsheet cell text value.
 * As well, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
-* The data.tsv template's first row contains DataHarmonizer column names.
-* Optional: the second row contains [**Robot template**](http://robot.obolibrary.org/template) commands that enable the template to be compiled into an ontology .owl format as a possibly useful data product. 
-  * No values need to be in this row if no .owl output is needed. 
-  * If an .owl file is generated by running Robot on data.tsv, note that Robot will only include fields and terms that have rows that have an Ontology ID column field value.
-* Remaining rows detail spreadsheet template column specifications, or categorical selection list items within those columns.
+* The schema_slots.tsv and schema_enums.tsv file's first row contains DataHarmonizer column names.
+
 
 ### Template specification columns:
 
-*These are currently a custom set of fields specific to DataHarmonizer, but DataHarmonizer will be upgraded to use the **[LinkML specification](https://linkml.github.io/linkml-model/docs/)** in the near future*
-
-Note column field help info provided by some fields below (which includes description, guidance, and examples) is available when user double clicks on column header.
+Note column field help info provided by some fields below, which includes description, guidance (comments), and examples, is available when user double clicks on column header.
 
 | field | description |
 | --- | --- |
