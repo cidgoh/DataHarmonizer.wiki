@@ -18,7 +18,7 @@ A LinkML **schema.yaml** file can be maintained directly with a text editor or s
 - **schema_slots.tsv**, a tab delimited text file for specifying templates and their fields (LinkML classes and their slots).
 - **schema_enums.tsv**, a tab delimited text file for specifying categorical pick lists that a field might require.
 
-Examples of the Google Sheets sources for schema_slots.tsv and schema_enums.tsv files are in tabs of this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGeN-slots and CanCOGeN-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's schema_slots.tsv and schema_enums.tsv files, which are then processed with [schema_core.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_core.yaml) to create [schema.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema.yaml)
+Examples of the Google Sheets sources for schema_slots.tsv and schema_enums.tsv files are in tabs of this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGeN-slots and CanCOGeN-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's schema_slots.tsv and schema_enums.tsv files, which are then processed along with [schema_core.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_core.yaml) to create [schema.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema.yaml)
 
 To generate **schema.yaml** from the above, run this in the template's directory:
 
@@ -26,7 +26,11 @@ To generate **schema.yaml** from the above, run this in the template's directory
 
 ## schema_core.yaml structure
 
-The **schema_core.yaml** file (which contains the top-level of schema.yaml) require a "dh_interface" class that all templates are children of. In the example file below, the schema has a generic "example.com" id; a name and description for the schema; an imports section that (eventually via linkml.py) brings in LinkML built-in data types such as decimal and date; a list of prefixes that may occur in ontology term references, and objects containing dictionaries of classes (templates), slots (fields), enumerations (pick lists), types (datatypes), and settings (search & replace key / values). This is the schema_core.yaml file for the CanCOGeN Covid-19 specification:
+The **schema_core.yaml** file (which contains the top-level of schema.yaml) contains all possible templates for that folder, and supporting information. In the example file below, the schema has a generic "example.com" resolvable URI; a name and description for the schema; an imports section that specifically specifies LinkML built-in data types such as decimal and date; a list of prefixes that may occur in ontology term references, and objects containing dictionaries of classes (templates), slots (fields), enumerations (pick lists), types (datatypes), and settings (search & replace key / values). 
+
+Of special note: DataHarmonizer will add a schema class as data collection templates to its menu system if it finds that the class has an "**is_a**" relationship to the special "**dh_interface**" class, as shown below. 
+
+This is the schema_core.yaml file for the "CanCOGeN Covid-19" schema as a whole, with one "CanCOGeN Covid-19" class (template) which DataHarmonizer will show in its menu system:
 
 ```
 id: https://example.com/CanCOGeN_Covid-19
@@ -67,11 +71,25 @@ id: https://example.com/CanCOGeN_Covid-19
       lower_case: "[a-z\\W\\d_]*"
 ```
 
-Of special note: DataHarmonizer will interpret a schema class as data collection templates to include in its menu system if it finds that  the class has an "is_a" relationship to the special "dh_interface" class, as shown above. 
+The types object should include the **WhitespaceMinimizedString** shown above, which translates to the XML xsd:token data type, so that slots (fields) can reference it as their "range" or data type value in the case where a field needs to store a string in a tab or comma separated tabular dataset field.
+Additional types, imported via linkml.py, include:
 
-Also, the types object should include the WhitespaceMinimizedString shown above, so that slots (fields) can reference it as their "range" or datatype value in the case where a field needs to store a string that fits in tab or comma separated tabular datasets.
-
-
+| type | description | XML equivalent |
+| --- | --- | --- |
+| string | A character string | xsd:string | 
+| integer | An integer | xsd:integer |
+| boolean | A binary (true or false) value | xsd:boolean |
+| float | A real number that conforms to the xsd:float specification | xsd:float |
+| double | A real number that conforms to the xsd:double specification | xsd:double |
+| decimal | A real number with arbitrary precision that conforms to the xsd:decimal specification | xsd:decimal |
+| time | A time object represents a (local) time of day, independent of any particular day | xsd:dateTime |
+| date | a date (year, month and day) in an idealized calendar | xsd:date |
+| datetime | The combination of a date and time | xsd:dateTime |
+| uriorcurie | a URI or a CURIE | xsd:anyURI |
+| uri | a complete URI | xsd:anyURI |
+| ncname | Prefix part of CURIE | xsd:string |
+| objectidentifier | A URI or CURIE that represents an object in the model. Used for inheritence and type checking | shex:iri |
+| nodeidentifier | A URI, CURIE or BNODE that represents a node in a model. | shex:nonLiteral |
 
 ## Template folder file review
 
