@@ -123,14 +123,13 @@ Additional types, imported via linkml.py, include:
 | objectidentifier | A URI or CURIE that represents an object in the model. Used for inheritence and type checking | shex:iri | - |
 | nodeidentifier | A URI, CURIE or BNODE that represents a node in a model. | shex:nonLiteral | - |
 
-The old DataHarmonizer <= 0.15.5 had some data types that are now handled as properties of slots:
+_The old DataHarmonizer <= 0.15.5 had some data types that are now handled as properties of slots:_
 
-* **select**: This is now replaced by a range containing the name of the enumeration to use as a menu
-* multiple: In addition to supplying a range as with select above, a slot property called "multivalued" is set to TRUE
-* xs:unique: This is now replaced by a slot property called "identifier" with a TRUE value.
-* xs:token: This is now replaced by WhitespaceMinimizedString
-
-
+* _**select**: This is now replaced by a range containing the name of the enumeration to use as a menu_
+* **multiple**: In addition to supplying a range as with select above, a slot property called "**multivalued**" is set to TRUE
+* **xs:unique**: Replaced by a slot property called **identifier** with a TRUE value.
+* **xs:token**: Usually replaced by type **WhitespaceMinimizedString**
+* **xs:date**: Replaced by type **date**
 
 ## A slot's range and any_of properties
 
