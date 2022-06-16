@@ -10,7 +10,7 @@ There is a build process involved - the command line [/script/linkml.py](https:/
 
 `> python3 ../../script/linkml.py -i schema.yaml`
 
-will generate a **schema.js** file in the same directory (the -i input parameter allows selection of source LinkML schema files having different names but the output is always schema.js).  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script will create a **/template/menu.js** script if needed, and will then augment or update the list of templates it contains with the schema template(s) being generated.
+will generate a **schema.js** file in the same directory (the -i input parameter allows selection of source LinkML schema files having different names but the output is always schema.js).  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script adds the template(s) in schema.js to the DataHarmonizer templates menu.  It creates the **/template/menu.js** script if needed, and then augments or updates the list of templates it contains with the schema template(s) being generated.
 
 Note, if you want to validate a hand-edited schema.yaml from LinkML's perspective, you can use the gen_yaml program that is provided with LinkML runtime:
 
