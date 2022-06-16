@@ -213,7 +213,7 @@ A class may include a slot_usage dictionary, which allows the listing of generic
 
 ## Enumerations
 
-Field picklist menus are stored in the enums object. As shown there is a mechanism to make them hierarchical rather than just flat, using the "is_a" property.  Here 'Ageusia (complete loss of taste):' is_a 'Abnormality of taste sensation', so user interfaces have the information to position Ageusia under its parent in the menu system, as DataHarmonizer does.
+Field picklist menus are stored in a schema's **enums** dictionary with picklist menu name as a key, and the resulting object containing a **permissable_values** array of picklist items. Each item can have a **meaning** ontology identifier for mapping purposes.  As shown there is a mechanism to make them hierarchical rather than just flat, using the "is_a" property.  Here 'Ageusia (complete loss of taste):' is_a 'Abnormality of taste sensation', so user interfaces have the information to position Ageusia under its parent in the menu system, as DataHarmonizer does.  Finally, there is a mechanism for each picklist item to be mapped to another database's field content by way of the **exact_mappings** parameter which holds a database namespace reference, a field name to map to, and optionally, a value to map to, all separated by colons.
 
 ```
   signs and symptoms menu:
