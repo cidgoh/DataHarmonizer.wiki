@@ -16,10 +16,10 @@ Each templates/ subfolder typically includes:
 
 | file | description |
 | --- | --- |
-| **schema.yaml** | A YAML formatted file containing a LinkML specification for one or more spreadsheet templates, each represented as a LinkML class (which defines all columns and sections of columns for the spreadsheet), along with any necessary supporting LinkML "enums", "types", and "slots". |
 | **schema.js** | A file containing the **schema.yaml** content, with some adjustments, in json format which DataHarmonizer loads directly in main.html. |
-| **export.js** | There may be export data transformation cases that DataHarmonizer's generic field export options can't handle.  For this custom coding in an **export.js** file is required. |
+| **schema.yaml** | A YAML formatted file containing a LinkML specification for one or more spreadsheet templates, each represented as a LinkML class (which defines all columns and sections of columns for the spreadsheet), along with any necessary supporting LinkML "enums", "types", and "slots". |
 | **SOP.pdf** | Statement of Procedure document. Note, if this isn't included, a broken link will occur in Help menu's SOP link. |
+| **export.js** | Contains permitted export data formats, and any custom transformation case code that DataHarmonizer's generic field export options can't handle. |
 | **exampleInput/** | A folder containing spreadsheet data that tests validation success or failure cases. |
 | **schema_core.yaml** | Optional. A manually managed main LinkML schema file that schema_slots.yaml and schema_enums.yaml are merged with.  It contains custom data types, namespace prefixes, and settings. |
 | **schema_slots.tsv** | Optional. A list of all classes (templates) and their slot definition parts (fields). |
@@ -35,7 +35,7 @@ A LinkML **schema.yaml** file can be maintained directly with a text editor or s
 - **schema_slots.tsv**, a tab delimited text file for specifying templates and their fields (LinkML classes and their slots).
 - **schema_enums.tsv**, a tab delimited text file for specifying categorical pick lists that a field might require.
 
-The schema_slots.tsv and schema_enums.tsv file's first row contains LinkML slot names or DataHarmonizer friendly variants.  Ensure that the field content of schema_slots.tsv and schema_enums.tsv does not have extra carriage returns or line feeds - or spaces instead of tabs - as these likely will cause errors in the tabular_to_schema.py script.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return is in content of a spreadsheet cell text value.
+The schema_slots.tsv and schema_enums.tsv file's first row contains LinkML slot names or DataHarmonizer friendly variants.  Ensure that the field content of schema_slots.tsv and schema_enums.tsv does not have extra carriage returns or line feeds - or spaces instead of tabs - as these likely will cause errors in the tabular_to_schema.py script.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return was copied over from in content of a spreadsheet cell text value.
 
 Examples of the Google Sheets sources for schema_slots.tsv and schema_enums.tsv files are in tabs of this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGeN-slots and CanCOGeN-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's [schema_slots.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_slots.tsv) and [schema_enums.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_enums.tsv) files, which are then processed along with [schema_core.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_core.yaml) to create [schema.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema.yaml)
 
@@ -47,11 +47,11 @@ To generate or refresh **schema.yaml** from the above, run this in the template'
 
 The **schema_core.yaml** file, which is imported into the top-level of schema.yaml, contains a list of all possible templates for that folder, and supporting information. In the example file below, the schema has:
 
-* a generic "example.com" resolvable URI
-* a name and description for the schema; 
-* an imports section that specifically specifies LinkML built-in data types such as decimal and date
-* a list of prefixes that may occur in ontology or other term IRI references
-* and objects containing dictionaries of classes (templates), slots (fields), enumerations (pick lists), types (datatypes), and settings (search & replace key / values). 
+* A generic "example.com" resolvable URI
+* A name and description for the schema; 
+* An imports section that specifically specifies LinkML built-in data types such as decimal and date
+* A list of prefixes that may occur in ontology or other term IRI references
+* Objects containing dictionaries of classes (templates), slots (fields), enumerations (pick lists), types (datatypes), and settings (search & replace key / values). 
 
 Of special note: DataHarmonizer will add each schema class as a template to its menu system if it finds that the class has an "**is_a**" relationship to the special "**dh_interface**" class, as shown below. 
 
@@ -98,7 +98,7 @@ id: https://example.com/CanCOGeN_Covid-19
 
 ## Data Types
 
-The data types available for a slot to reference and which control user interface functionality for the slot/field are listed in the schema.js **types** object, which if not manually edited, is created as a combination of the schema_core.yaml import of linkml:types, as well as any custom types it lists.
+The data types available for a slot (field) to reference and which control user interface functionality for the slot are listed in the schema.js **types** object, which if not manually edited, is created as a combination of the schema_core.yaml import of linkml:types, as well as any custom types it lists.
 
 The **types** object should include the **WhitespaceMinimizedString** shown above, which translates to the XML xsd:token data type. This enables slots that hold strings to use it as their range in the case where a string field is stored in a tab or comma separated tabular dataset field.
 
@@ -106,22 +106,31 @@ The **Provenance** type is a special data type which, on validation, inserts or 
  
 Additional types, imported via linkml.py, include:
 
-| type | description | XML equivalent |
+| type | description | XML equivalent | OLD DataHarmonizer type |
 | --- | --- | --- |
-| string | A character string | xsd:string | 
-| integer | An integer | xsd:integer |
-| boolean | A binary (true or false) value | xsd:boolean |
-| float | A real number that conforms to the xsd:float specification | xsd:float |
-| double | A real number that conforms to the xsd:double specification | xsd:double |
-| decimal | A real number with arbitrary precision that conforms to the xsd:decimal specification | xsd:decimal |
-| time | A time object represents a (local) time of day, independent of any particular day | xsd:dateTime |
-| date | a date (year, month and day) in an idealized calendar | xsd:date |
-| datetime | The combination of a date and time | xsd:dateTime |
-| uriorcurie | a URI or a CURIE | xsd:anyURI |
-| uri | a complete URI | xsd:anyURI |
-| ncname | Prefix part of CURIE | xsd:string |
-| objectidentifier | A URI or CURIE that represents an object in the model. Used for inheritence and type checking | shex:iri |
-| nodeidentifier | A URI, CURIE or BNODE that represents a node in a model. | shex:nonLiteral |
+| string | A character string | xsd:string | xs:token |
+| integer | An integer | xsd:integer | xs:nonNegativeInteger |
+| boolean | A binary (true or false) value | xsd:boolean | - |
+| float | A real number that conforms to the xsd:float specification | xsd:float | - |
+| double | A real number that conforms to the xsd:double specification | xsd:double | - |
+| decimal | A real number with arbitrary precision that conforms to the xsd:decimal specification | xsd:decimal | xs:decimal |
+| time | A time object represents a (local) time of day, independent of any particular day | xsd:dateTime | - |
+| date | a date (year, month and day) in an idealized calendar | xsd:date | xs:date |
+| datetime | The combination of a date and time | xsd:dateTime | - |
+| uriorcurie | a URI or a CURIE | xsd:anyURI | - |
+| uri | a complete URI | xsd:anyURI | - |
+| ncname | Prefix part of CURIE | xsd:string | - |
+| objectidentifier | A URI or CURIE that represents an object in the model. Used for inheritence and type checking | shex:iri | - |
+| nodeidentifier | A URI, CURIE or BNODE that represents a node in a model. | shex:nonLiteral | - |
+
+The old DataHarmonizer <= 0.15.5 had some data types that are now handled as properties of slots:
+
+* **select**: This is now replaced by a range containing the name of the enumeration to use as a menu
+* multiple: In addition to supplying a range as with select above, a slot property called "multivalued" is set to TRUE
+* xs:unique: This is now replaced by a slot property called "identifier" with a TRUE value.
+* xs:token: This is now replaced by WhitespaceMinimizedString
+
+
 
 ## A slot's range and any_of properties
 
