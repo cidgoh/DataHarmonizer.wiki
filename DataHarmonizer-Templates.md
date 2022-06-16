@@ -91,7 +91,7 @@ id: https://example.com/CanCOGeN_Covid-19
       "CanCOGeN Covid-19":
         name: "CanCOGeN Covid-19"
         description: Canadian specification for Covid-19 clinical virus biosample data gathering
-        is_a: dh_interface
+        **is_a: dh_interface**
     slots: {}
     enums: {}
     types:
