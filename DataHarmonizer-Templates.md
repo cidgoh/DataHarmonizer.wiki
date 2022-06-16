@@ -132,10 +132,12 @@ Additional types, imported via linkml.py, include:
 _The old DataHarmonizer <= 0.15.5 had some data types that are now handled as properties of slots:_
 
 * _**select**: This is now replaced by a range containing the name of the enumeration to use as a menu_
-* **multiple**: In addition to supplying a range as with select above, a slot property called "**multivalued**" is set to TRUE
-* **xs:unique**: Replaced by a slot property called **identifier** with a TRUE value.
-* **xs:token**: Usually replaced by type **WhitespaceMinimizedString**
-* **xs:date**: Replaced by type **date**
+* _**multiple**: In addition to supplying a range as with select above, a slot property called "**multivalued**" is set to TRUE_
+* _**xs:unique**: Replaced by a slot property called **identifier** with a TRUE value._
+* _**xs:token**: Usually replaced by type **WhitespaceMinimizedString**_
+* _**xs:date**: Replaced by type **date**_
+* _**provenance**: Replaced by title-case **Provenance**_
+
 
 ## A slot's key properties
 
@@ -187,20 +189,26 @@ If a slot has multiple range possibilities, each range will be listed in an "**a
     - range: null value menu
 ```
 
-### Datatype
+## Enumerations
 
-The datatype column mentioned above accepts the following values:
+Field picklist menus are stored in the enums object. As shown there is a mechanism to make them hierarchical rather than just flat, using the "is_a" property.  Here 'Ageusia (complete loss of taste):' is_a 'Abnormality of taste sensation', so user interfaces have the information to position Ageusia under its parent in the menu system, as DataHarmonizer does.
 
-| datatype | description |
-| --- | --- |
-| xs:token | An XML string |
-| xs:unique | A xs:token which should be unique in a dataset. Good for validating sample identifiers for example |
-| xs:date | An XML date
-| select | A field with a pulldown menu of selection options.  This will appear as a hierarchy if each selection option listed later in sheet has a parent term in the same list. |
-| multiple | A field with a popup menu allowing multiple selection/deselection of items in a given hierarchy of terms. | 
-| xs:nonNegativeInteger | An integer >= 0 |
-| xs:decimal | A decimal number |
-| provenance | Marks a field that when validated, automatically receives a prefix of "DataHarmonizer provenance: vX.Y.Z" in addition to its existing content.|
+```
+  signs and symptoms menu:
+    name: signs and symptoms menu
+    permissible_values:
+      Abnormal lung auscultation:
+        text: Abnormal lung auscultation
+        meaning: HP:0030829
+      Abnormality of taste sensation:
+        text: Abnormality of taste sensation
+        meaning: HP:0000223
+      Ageusia (complete loss of taste):
+        text: Ageusia (complete loss of taste)
+        meaning: HP:0041051
+        is_a: Abnormality of taste sensation
+```
+The text property isn't necessary if spelled out as the object's key label too.  Meaning is an ontology term identifier if available.
 
 ### Date Precision
 
@@ -233,28 +241,15 @@ Often there is a need to specify a number specifically, such as an age at time o
 The key to activating this functionality is in the field names.  Given a field name "X", having special field names "X unit", and "X bin" will trigger this function. The unit field is optional, and is a bit of a hack.  If one includes "month" in it, then the numeric field entry will be multiplied by 12 (months) in order to find the right bin to fit it in.  In the future a better way of providing semantics and field connectivity will be offered.
 
 
-### Template field (slot) specification :
+### Template field (slot) specification:
 
-Note column field help info provided by some fields below, which includes description, guidance (comments), and examples, is available when user double clicks on column header.
+Previously the content of schema.yaml was described.  To fashion schema.yaml from lists of slots and enumerations we need to detail the structure of schema_slots.tsv and schema_enums.tsv .
 
-| field | description |
-| --- | --- |
-| parent class | A textual name which is a section name for a spreadsheet column, or parent term of a select list item |
-| label | 1) The name of a section - if the term has no parent class; 2) the name of a column field / header, if the parent class is a section; 3) the label of a select field value.|
-| datatype | The acceptable data entry type for this field.  See datatypes below.|
-| source | Used to name a select list field that row's select list should be replicated from.  For example, a "citizenship" select field sourced from a "country of birth" select list of countries. |
-| data status | A customizable list of additional metadata select options to include with given (select or numeric or text) input field to indicate if a value was missing, not collected, etc. Format: semicolon separated list of options. Options are also displayed in column help info. |
-| requirement | Indicates data entry recommended or required status for field, which also controls colour coding and visibility options of column header Options: "required" (header shown in yellow) or "recommended" (header shown in purple). |
-| min value | Minimum value to validate numeric or date field entry by. See max value description for special {term} substitution tests.|
-| max value | Maximum value to validate numeric or date field entry by. For both min and max value, a special "{today}" entry will on validation have entered date compare to the current day.  For max value, if date is after current day, validation will fail.  Similarly, one can test against another field's date content by entering {date field name} i.e. a date field name in set brackets, and this field's entry will be validated as greater or less than given field's value, if any. |
-| capitalize | On data entry or validation, capitalize field content according to setting.  Leaves text unchanged when no value is provided.  Options: lower / UPPER / Title |
-| pattern | A regular expression to validate a field's textual content by.  Include ^ and $ start and end of line qualifiers for full string match.  Example simple email validation: ^\S+@\S+\.\S+$ |
-| description | Helpful description of what field is about. Available in column help info. |
-| guidance | Data entry guidance for a field.  Available in column help info. |
-| examples | Data entry examples. Available in column help info. |
-| EXPORT_[export format keyword] | Any field that begins with "EXPORT_" prefix supplies information about an [export format keyword] format that DataHarmonizer can export the template's data to. Details below. |
-| remaining fields ... | DataHarmonizer does not use any other fields, but template managers may include them for the robot .owl output content or other purposes. |
+coming soon ...
 
+### Template picklist (enums) specification:
+
+coming soon ...
 
 ### EXPORT_ fields
 
