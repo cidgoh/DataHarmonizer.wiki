@@ -113,7 +113,7 @@ The **Provenance** type is a special data type which, on validation, inserts or 
 Additional types, imported via linkml.py, include:
 
 | type | description | XML equivalent | OLD DataHarmonizer type |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | string | A character string | xsd:string | xs:token |
 | integer | An integer | xsd:integer | xs:nonNegativeInteger |
 | boolean | A binary (true or false) value | xsd:boolean | - |
