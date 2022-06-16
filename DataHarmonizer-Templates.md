@@ -63,7 +63,7 @@ The **schema_core.yaml** file, which is imported into the top-level of schema.ya
 
 Of special note: DataHarmonizer will add each schema class as a template to its menu system if it finds that the class has an "**is_a**" relationship to the special "**dh_interface**" class, as shown below. 
 
-This is the schema_core.yaml file for the "CanCOGeN Covid-19" schema as a whole, with one "CanCOGeN Covid-19" class (template) which DataHarmonizer will show in its menu system.  The slots and enums object essentially get filled in later with schema_slots.tsv and schema_enums.tsv respectively:
+This is the schema_core.yaml file for the "CanCOGeN Covid-19" schema as a whole, with one "CanCOGeN Covid-19" class (template) which DataHarmonizer will show in its menu system:
 
 ```
 id: https://example.com/CanCOGeN_Covid-19
@@ -103,6 +103,8 @@ id: https://example.com/CanCOGeN_Covid-19
       UPPER_CASE: "[A-Z\\W\\d_]*"
       lower_case: "[a-z\\W\\d_]*"
 ```
+
+The slots and enums dictionaries get filled in later with schema_slots.tsv and schema_enums.tsv content via the tabular_to_schema.py script.
 
 ## Data Types
 
