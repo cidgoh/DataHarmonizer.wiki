@@ -4,13 +4,22 @@ _This documentation is for DataHarmonizer version 1.0.0 and later.  For version 
 
 DataHarmonizer provides spreadsheet data entry and validation templates as defined by [LinkML schemas](https://linkml.io/).  It doesn't implement all of LinkML's functionality but it covers parts pertinent to tabular data management.  DataHarmonizer's **/templates/** folder contains individual folders, each dedicated to serving up the templates specified in its **schema.js** file, which is a browser-loadable javascript version of the native LinkML **schema.yaml** file in the same folder. The schema.js file provides DataHarmonizer with all the textual, datatype and other information used to compose each section and column of a user-editable spreadsheet.
 
-_Note that DataHarmonizer <=0.15.5 only allowed one template per template folder (in data.js), while the LinkML specification brings the ability to have multiple templates in a single schema.yaml specification, with the sharing of fields and picklists._
+Before getting into the details, we should note LinkML's basic names for data schema parts:
 
-There is a build process involved - the command line [/script/linkml.py](https://github.com/cidgoh/DataHarmonizer/blob/master/script/linkml.py) python script is required to generate a **schema.js** file from a source **schema.yaml** file.  (DataHarmonizer can't read a LinkML in its native YAML format and still run as a webserver-less browser app, hence this build step).  With a terminal window open on a particular template directory,
+* A LinkML **class** is used to hold a spreadsheet template specification.
+* A LinkML class's **slot** holds a column or "field" specification, so it controls the data entry and validation for a column cell.
+* A LinkML **enum** holds a flat or hierarchic list of picklist values that might be used in one or more slots.
+* A LinkML **type* corresponds to a database field datatype, and is referenced in a slot's **range** of acceptable values.
+
+## Building schema.js
+
+The command line [/script/linkml.py](https://github.com/cidgoh/DataHarmonizer/blob/master/script/linkml.py) python script is required to generate a **schema.js** file from a source **schema.yaml** file.  (DataHarmonizer can't read a LinkML in its native YAML format and still run as a webserver-less browser app, hence this build step).  With a terminal window open on a particular template directory,
 
 `> python3 ../../script/linkml.py -i schema.yaml`
 
 will generate a **schema.js** file in the same directory (the -i input parameter allows selection of source LinkML schema files having different names but the output is always schema.js).  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script adds the template(s) in schema.js to the DataHarmonizer templates menu.  It creates the **/template/menu.js** script if needed, and then augments or updates the list of templates it contains with the schema template(s) being generated.
+
+_Note that DataHarmonizer <=0.15.5 only allowed one template per template folder (in data.js), while the LinkML specification brings the ability to have multiple templates in a single schema.yaml specification, with the sharing of fields and picklists._
 
 Note, if you want to validate a hand-edited schema.yaml from LinkML's perspective, you can use the gen_yaml program that is provided with LinkML runtime:
 
