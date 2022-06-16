@@ -164,13 +164,13 @@ The **specimen collector sample ID** slot below shows a typical template field s
 | **maximum_value** | Contains a maximum numeric number that a decimal or integer value can take on. |
 | **todos** | Currently DataHarmonizer uses this special field to list a set of minimum and maximum conditions that a date can match to, e.g. "<={today}" will cause a date entry to be validated against today; if it is in the future, validation will fail.  This functionality may be moved over to LinkML "rules" as that is finalized. |
 | pattern | A regular expression to validate a field's textual content by.  Include ^ and $ start and end of line qualifiers for full string match.  Example simple email validation: ^\S+@\S+\.\S+$ |
-| **structured_pattern** | A LinkML system for specifying strings containing regular expression pattern names which are compiled into a pattern.  Takes advantage of search and replace operations of names stored in a schema's "settings" dictionary.
+| **structured_pattern** | A LinkML system for specifying strings containing regular expression pattern names which are compiled into a pattern.  Takes advantage of search and replace operations of names stored in a schema's **settings** dictionary.
 | **exact_mappings** | A list of external database fields this slot's content could be exported to. |
 
 Description, comments, and examples properties and a few other properties get echoed in column display information when double-clicking on column header, and are also echoed in the Help menu "Reference Guide". 
 
-_DataHarmonizer 0.15.5 used to have a "capitalize" field that would control capitalization of a given field with options [ lower | UPPER | Title ], but this functionality is now achieved by specifying _
-_{lower_case} or {UPPER_CASE} or {Title_Case} in **structured_pattern** field._
+_DataHarmonizer 0.15.5 used to have a "capitalize" field that would control capitalization of a given field with options [ lower | UPPER | Title ], but this functionality is now achieved by specifying 
+{lower_case} or {UPPER_CASE} or {Title_Case} in the **structured_pattern** field._
 
 ```
   specimen collector sample ID:
