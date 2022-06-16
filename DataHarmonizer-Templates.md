@@ -16,7 +16,7 @@ Note, if you want to validate a hand-edited schema.yaml from LinkML's perspectiv
 
 `> gen-yaml schema.yaml`
 
-will indicate whether schema.yaml is in good shape, testing a few things that the linkml.py script itself doesn't check. However, the error reporting if there is a problem can be very cryptic.
+This will indicate whether schema.yaml is in good shape by outputting a textual display of the schema. It tests a few things that the linkml.py script itself doesn't check. However, it may have cryptic error reporting (e.g. no line number for problem encountered).
 
 ## Template folder file overview
 
