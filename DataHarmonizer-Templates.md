@@ -248,7 +248,7 @@ Field picklist menus are stored in a schema's **enums** dictionary with picklist
         meaning: HP:0041051
         is_a: Abnormality of taste sensation
 ```
-The text property isn't necessary if spelled out as the object's key label too.  Meaning is an ontology term identifier if available.
+The text property isn't necessary if spelled out as the object's key label too.
 
 ### Date Precision
 
