@@ -117,9 +117,9 @@ The slots and enums dictionaries get filled in later with schema_slots.tsv and s
 
 ## Data Types
 
-The data types available for a slot (field) to reference and which control user interface functionality are listed in the schema.js **types** object, which if not manually edited, is created as a combination of the schema_core.yaml import of linkml:types, as well as any custom types it lists.
+The data types available for a slot to reference and which control user interface functionality are listed in the schema.js **types** dictionary.  It reflects custom types specified in the schema.yaml types dictionary as well as the generic linkml:types which should be set in the imports section.  (The tabular_to_schema.py schema_core.yaml file contributes to both these sources.)
 
-The **types** object should include the **WhitespaceMinimizedString** shown above, which translates to the XML xsd:token data type. This enables slots that hold strings to use it as their range in the case where a string field is stored in a tab or comma separated tabular dataset field.
+The **types** object should include the **WhitespaceMinimizedString** shown above (it translates to the XML xsd:token data type). This enables slots that hold strings to use it as their range especially in the case where a string field is stored in a tab or comma separated tabular dataset field.
 
 The **Provenance** type is a special data type which, on validation, inserts or overwrites a "DataHarmonizer provenance: vX.Y.Z" string as content for each row to indicate which version of DataHarmonizer has done the validation. (In the future this may also take on the version of the template, and other information).
  
@@ -149,18 +149,18 @@ _The old DataHarmonizer <= 0.15.5 had some data types that are now handled as pr
 * _**xs:unique**: Replaced by a slot property called **identifier** with a TRUE value._
 * _**xs:token**: Usually replaced by type **WhitespaceMinimizedString**_
 * _**xs:date**: Replaced by type **date**_
-* _**provenance**: Replaced by title-case **Provenance**_
+* _**provenance**: Replaced by the DataHarmonizer 1.0.0 custom **Provenance** type_
 
 
 ## A slot's key properties
 
-The **specimen collector sample ID** slot below shows a typical template field specification.  Detailed information about these paramaters from a LinkML perspective is [here](https://linkml.io/linkml/developers/tool-developer-guide.html).
+Detailed information about these parameters from a LinkML perspective is [here](https://linkml.io/linkml/developers/tool-developer-guide.html).
 
 | property | description |
 | -- | -- |
 | **title** | A user-friendly label that gets displayed in the first row of spreadsheet column |
 | **name** | optional but may supply the database field name, if different from the title. |
-| **slot_group** | the section of the template this field should be displayed under.  DataHarmonizer templates reserve the first row for section header names, and the second row for field/column names. |
+| **slot_group** | the section header of the template this field should be displayed under.  Note that output .tsv and .csv tabular data will show section header names in the first row, and the second row for field/column names. |
 | **description** | Helpful description of what field is about. Available in column help info. |
 | **comments** | Data entry guidance for a field.  Available in column help info. |
 | **examples** | An array of values which are displayed as a bulleted list in column help info. |
@@ -180,8 +180,10 @@ The **specimen collector sample ID** slot below shows a typical template field s
 
 Description, comments, and examples properties and a few other properties get echoed in column display information when double-clicking on column header, and are also echoed in the Help menu "Reference Guide". 
 
-_DataHarmonizer 0.15.5 used to have a "capitalize" field that would control capitalization of a given field with options [ lower | UPPER | Title ], but this functionality is now achieved by specifying 
+_DataHarmonizer <=0.15.5 used to have a "capitalize" field that would control capitalization of a given field with options [ lower | UPPER | Title ], but this functionality is now achieved by specifying 
 {lower_case} or {UPPER_CASE} or {Title_Case} in the **structured_pattern** field._
+
+The **specimen collector sample ID** slot below shows a typical template field specification.  
 
 ```
   specimen collector sample ID:
@@ -220,7 +222,12 @@ If a slot has multiple range possibilities, each range will be listed in an "**a
 ```
 ## Augmenting generic slot definitions with class specific properties
 
-A class may include a slot_usage dictionary, which allows the listing of generic slots, along with other properties to augment them with for the given class.  In this way a slot's ordering is controlled by way of a  **rank** property. A **slot_group** property controls which section the field occurs under. Other properties such as required or recommended can be added here too.
+A class may include a **slot_usage** dictionary, which allows the listing of generic slots to include in the class, along with other properties to augment them with for the given class.  In this way:
+
+* a slot's ordering is controlled by way of a **rank** property. 
+* a **slot_group** property controls which section the slot occurs within. 
+
+Other properties such as required or recommended can be added here too.
 
 ## Enumerations
 
