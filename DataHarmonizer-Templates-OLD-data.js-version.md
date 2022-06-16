@@ -1,4 +1,4 @@
-_This documentation is for DataHarmonizer 0.15.5 and earlier.  For version 1.0.0 and later, see the [DataHarmonizer LinkML Templates](https://github.com/cidgoh/DataHarmonizer/wiki/DataHarmonizer-LinkML-Templates)._
+_This documentation is for DataHarmonizer 0.15.5 and earlier.  For version 1.0.0 and later, see the [DataHarmonizer LinkML Templates](https://github.com/cidgoh/DataHarmonizer/wiki/DataHarmonizer-Templates)._
 
 ## Template file structure - OLD version
 
