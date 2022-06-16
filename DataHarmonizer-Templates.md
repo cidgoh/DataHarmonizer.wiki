@@ -2,7 +2,7 @@ _This documentation is for DataHarmonizer version 1.0.0 and later.  For version 
 
 ## DataHarmonizer LinkML Template file structure
 
-DataHarmonizer provides spreadsheet data entry and validation templates as defined by [LinkML schemas](https://linkml.io/).  It doesn't implement all of LinkML's functionality but it covers parts pertinent to tabular data management.  DataHarmonizer's **/templates/** folder contains individual folders, each dedicated to serving up the templates specified in its **schema.js* file, which is a browser-loadable javascript version of the native LinkML **schema.yaml** file in the same folder. schema.js provides DataHarmonizer with all the textual, datatype and other information used to compose each section and column of a user-editable spreadsheet.
+DataHarmonizer provides spreadsheet data entry and validation templates as defined by [LinkML schemas](https://linkml.io/).  It doesn't implement all of LinkML's functionality but it covers parts pertinent to tabular data management.  DataHarmonizer's **/templates/** folder contains individual folders, each dedicated to serving up the templates specified in its **schema.js** file, which is a browser-loadable javascript version of the native LinkML **schema.yaml** file in the same folder. The schema.js file provides DataHarmonizer with all the textual, datatype and other information used to compose each section and column of a user-editable spreadsheet.
 
 _Note that DataHarmonizer <=0.15.5 only allowed one template per template folder (in data.js), while the LinkML specification brings the ability to have multiple templates in a single schema.yaml specification, with the sharing of fields and picklists._
 
