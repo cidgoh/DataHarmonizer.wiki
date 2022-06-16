@@ -10,6 +10,23 @@ There is a build process involved - the command line [/script/linkml.py](https:/
 
 will generate a **schema.js** file in the same directory.  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script will create a **/template/menu.js** script if needed, and will then augment or update the list of templates it contains with the schema templates being generated.
 
+## Template folder file overview
+
+Each templates/ subfolder typically includes:
+
+| file | description |
+| --- | --- |
+| **schema.yaml** | A YAML formatted file containing a LinkML specification for one or more spreadsheet templates, each represented as a LinkML class (which defines all columns and sections of columns for the spreadsheet), along with any necessary supporting LinkML "enums", "types", and "slots". |
+| **schema.js** | A file containing the **schema.yaml** content, with some adjustments, in json format which DataHarmonizer loads directly in main.html. |
+| **export.js** | There may be export data transformation cases that DataHarmonizer's generic field export options can't handle.  For this custom coding in an **export.js** file is required. |
+| **SOP.pdf** | Statement of Procedure document. Note, if this isn't included, a broken link will occur in Help menu's SOP link. |
+| **exampleInput/** | A folder containing spreadsheet data that tests validation success or failure cases. |
+| **schema_core.yaml** | Optional. A manually managed main LinkML schema file that schema_slots.yaml and schema_enums.yaml are merged with.  It contains custom data types, namespace prefixes, and settings. |
+| **schema_slots.tsv** | Optional. A list of all classes (templates) and their slot definition parts (fields). |
+| **schema_enums.tsv** | Optional. A list of all categorical selection lists used by the schema's slots. |
+
+* For all the .tsv and .yaml files, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
+
 ## Managing schema.yaml via a table of fields and a table of picklists
 
 A LinkML **schema.yaml** file can be maintained directly with a text editor or some other editing tool, but we have also allowed it to be generated as a function of a few other tabular files, making it easier to maintain via team editable Google Sheets for example. To do this, three files are required:
@@ -17,6 +34,9 @@ A LinkML **schema.yaml** file can be maintained directly with a text editor or s
 - **schema_core.yaml** for specifying the necessary parts of a LinkML schema as a whole
 - **schema_slots.tsv**, a tab delimited text file for specifying templates and their fields (LinkML classes and their slots).
 - **schema_enums.tsv**, a tab delimited text file for specifying categorical pick lists that a field might require.
+
+* The schema_slots.tsv and schema_enums.tsv file's first row contains LinkML slot names or DataHarmonizer friendly variants.
+* Ensure that the field content of schema_slots.tsv and schema_enums.tsv does not have extra carriage returns or line feeds - or spaces instead of tabs - as these likely will cause errors in the tabular_to_schema.py script.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return is in content of a spreadsheet cell text value.
 
 Examples of the Google Sheets sources for schema_slots.tsv and schema_enums.tsv files are in tabs of this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGeN-slots and CanCOGeN-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's schema_slots.tsv and schema_enums.tsv files, which are then processed along with [schema_core.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_core.yaml) to create [schema.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema.yaml)
 
@@ -90,25 +110,6 @@ Additional types, imported via linkml.py, include:
 | ncname | Prefix part of CURIE | xsd:string |
 | objectidentifier | A URI or CURIE that represents an object in the model. Used for inheritence and type checking | shex:iri |
 | nodeidentifier | A URI, CURIE or BNODE that represents a node in a model. | shex:nonLiteral |
-
-## Template folder file review
-
-Each templates/ subfolder typically includes:
-
-| file | description |
-| --- | --- |
-| **schema.yaml** | A YAML formatted file containing a LinkML specification for one or more spreadsheet templates, each represented as a LinkML class (which defines all columns and sections of columns for the spreadsheet), along with any necessary supporting LinkML "enums", "types", and "slots". |
-| **schema.js** | A file containing the **schema.yaml** content, with some adjustments, in json format which DataHarmonizer loads directly in main.html. |
-| **export.js** | There may be export data transformation cases that DataHarmonizer's generic field export options can't handle.  For this custom coding in an **export.js** file is required. |
-| **SOP.pdf** | Statement of Procedure document. Note, if this isn't included, a broken link will occur in Help menu's SOP link. |
-| **exampleInput/** | A folder containing spreadsheet data that tests validation success or failure cases. |
-| **schema_core.yaml** | Optional. A manually managed main LinkML schema file that schema_slots.yaml and schema_enums.yaml are merged with.  It contains custom data types, namespace prefixes, and settings. |
-| **schema_slots.tsv** | Optional. A list of all classes (templates) and their slot definition parts (fields). |
-| **schema_enums.tsv** | Optional. A list of all categorical selection lists used by the schema's slots. |
-
-* Ensure that column fields of schema_slots.tsv and schema_enums.tsv don't have extra carriage returns or line feeds - or spaces instead of tabs - as these likely will cause errors in the tabular_to_schema.py script.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return is in content of a spreadsheet cell text value.
-* As well, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
-* The schema_slots.tsv and schema_enums.tsv file's first row contains DataHarmonizer column names.
 
 
 ### Template specification columns:
