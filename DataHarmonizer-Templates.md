@@ -283,4 +283,4 @@ or web URL
 
 can be used to access the GISAID template in the DataHarmonizer /template/gisaid/ folder. 
 
-This enables development and use of customized or new templates.
+This enables development and use of customized or new templates. _Note: DataHarmonizer <=0.15.5 only needed the template folder name, but as we can now store multiple templates in a template folder, the template name must be specified too._
