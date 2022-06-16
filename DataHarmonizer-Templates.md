@@ -4,7 +4,7 @@ _This documentation is for DataHarmonizer version 1.0.0 and later.  For version 
 
 DataHarmonizer provides spreadsheet data entry and validation templates as defined by [LinkML schemas](https://linkml.io/).  It doesn't implement all of LinkML's functionality but it covers parts pertinent to tabular data management.  DataHarmonizer's **/templates/** folder contains individual folders, each dedicated to serving up the templates specified in its **schema.js* file, which is a browser-loadable javascript version of the native LinkML **schema.yaml** file in the same folder. schema.js provides DataHarmonizer with all the textual, datatype and other information used to compose each section and column of a user-editable spreadsheet.
 
-_Note that DataHarmonizer <=0.15.5 only allowed one template per folder, while LinkML specification brings the ability to have multiple templates in a single template folder schema.yaml specification, with the sharing of fields and picklists._
+_Note that DataHarmonizer <=0.15.5 only allowed one template per template folder (in data.js), while the LinkML specification brings the ability to have multiple templates in a single schema.yaml specification, with the sharing of fields and picklists._
 
 There is a build process involved - the command line [/script/linkml.py](https://github.com/cidgoh/DataHarmonizer/blob/master/script/linkml.py) python script is required to generate a **schema.js** file from a source **schema.yaml** file.  (DataHarmonizer can't read a LinkML in its native YAML format and still run as a webserver-less browser app, hence this build step).  With a terminal window open on a particular template directory,
 
