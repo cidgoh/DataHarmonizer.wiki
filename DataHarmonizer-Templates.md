@@ -143,10 +143,11 @@ _The old DataHarmonizer <= 0.15.5 had some data types that are now handled as pr
 
 ## A slot's key properties
 
-The **specimen collector sample ID** slot below shows a typical template field specification.  
+The **specimen collector sample ID** slot below shows a typical template field specification.  Detailed information about these paramaters from a LinkML perspective is [here](https://linkml.io/linkml/developers/tool-developer-guide.html).
+
 | property | description |
 | -- | -- |
-| **title** | gets displayed in the first row of spreadsheet column |
+| **title** | A user-friendly label that gets displayed in the first row of spreadsheet column |
 | **name** | optional but may supply the database field name, if different from the title. |
 | **slot_group** | the section of the template this field should be displayed under.  DataHarmonizer templates reserve the first row for section header names, and the second row for field/column names. |
 | **description** | Helpful description of what field is about. Available in column help info. |
@@ -156,13 +157,14 @@ The **specimen collector sample ID** slot below shows a typical template field s
 | **range** | A data type that a slot value validates to. |
 | **any_of** | A list of ranges that indicate the kind of data this slot validates to. |
 | **identifier** | If true means this field value should be unique within the column (of tabular data). |
-| **multivalued** | If more than one value is allowed for this field.  Multiple values are usually delimited by semi-colons. |
+| **multivalued** | If true then more than one value is allowed for this field.  Multiple values are usually delimited by semi-colons. |
 | **required** | If true means this field requires a data value. |
 | **recommended** | If true means this field is suggested for data entry but this is not required. |
 | **minimum_value** | Contains a minimum numeric number that a decimal or integer value can take on. |
 | **maximum_value** | Contains a maximum numeric number that a decimal or integer value can take on. |
 | **todos** | Currently DataHarmonizer uses this special field to list a set of minimum and maximum conditions that a date can match to, e.g. "<={today}" will cause a date entry to be validated against today; if it is in the future, validation will fail.  This functionality may be moved over to LinkML "rules" as that is finalized. |
 | pattern | A regular expression to validate a field's textual content by.  Include ^ and $ start and end of line qualifiers for full string match.  Example simple email validation: ^\S+@\S+\.\S+$ |
+| **structured_pattern** | A LinkML system for specifying strings containing regular expression pattern names which are compiled into a pattern.  Takes advantage of search and replace operations of names stored in a schema's "settings" dictionary.
 | **exact_mappings** | A list of external database fields this slot's content could be exported to. |
 
 Description, comments, and examples properties and a few other properties get echoed in column display information when double-clicking on column header, and are also echoed in the Help menu "Reference Guide". 
@@ -205,6 +207,9 @@ If a slot has multiple range possibilities, each range will be listed in an "**a
     - range: WhitespaceMinimizedString
     - range: null value menu
 ```
+## Augmenting generic slot definitions with class specific properties
+
+A class may include a slot_usage dictionary, which allows the listing of generic slots, along with other properties to augment them with for the given class.  In this way a slot's ordering is controlled by way of a  **rank** property. A **slot_group** property controls which section the field occurs under. Other properties such as required or recommended can be added here too.
 
 ## Enumerations
 
