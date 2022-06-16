@@ -106,7 +106,7 @@ id: https://example.com/CanCOGeN_Covid-19
 
 ## Data Types
 
-The data types available for a slot (field) to reference and which control user interface functionality for the slot are listed in the schema.js **types** object, which if not manually edited, is created as a combination of the schema_core.yaml import of linkml:types, as well as any custom types it lists.
+The data types available for a slot (field) to reference and which control user interface functionality are listed in the schema.js **types** object, which if not manually edited, is created as a combination of the schema_core.yaml import of linkml:types, as well as any custom types it lists.
 
 The **types** object should include the **WhitespaceMinimizedString** shown above, which translates to the XML xsd:token data type. This enables slots that hold strings to use it as their range in the case where a string field is stored in a tab or comma separated tabular dataset field.
 
@@ -144,16 +144,31 @@ _The old DataHarmonizer <= 0.15.5 had some data types that are now handled as pr
 ## A slot's key properties
 
 The **specimen collector sample ID** slot below shows a typical template field specification.  
+| property | description |
+| -- | -- |
+| **title** | gets displayed in the first row of spreadsheet column |
+| **name** | optional but may supply the database field name, if different from the title. |
+| **slot_group** | the section of the template this field should be displayed under.  DataHarmonizer templates reserve the first row for section header names, and the second row for field/column names. |
+| **description** | Helpful description of what field is about. Available in column help info. |
+| **comments** | Data entry guidance for a field.  Available in column help info. |
+| **examples** | An array of values which are displayed as a bulleted list in column help info. |
+| **slot_uri** | an ontology id or URI that provides a unique semantic web identifier for this slot. (_Was Ontology ID in DH <= v0.15.5_) |
+| **range** | A data type that a slot value validates to. |
+| **any_of** | A list of ranges that indicate the kind of data this slot validates to. |
+| **identifier** | If true means this field value should be unique within the column (of tabular data). |
+| **multivalued** | If more than one value is allowed for this field.  Multiple values are usually delimited by semi-colons. |
+| **required** | If true means this field requires a data value. |
+| **recommended** | If true means this field is suggested for data entry but this is not required. |
+| **minimum_value** | Contains a minimum numeric number that a decimal or integer value can take on. |
+| **maximum_value** | Contains a maximum numeric number that a decimal or integer value can take on. |
+| **todos** | Currently DataHarmonizer uses this special field to list a set of minimum and maximum conditions that a date can match to, e.g. "<={today}" will cause a date entry to be validated against today; if it is in the future, validation will fail.  This functionality may be moved over to LinkML "rules" as that is finalized. |
+| pattern | A regular expression to validate a field's textual content by.  Include ^ and $ start and end of line qualifiers for full string match.  Example simple email validation: ^\S+@\S+\.\S+$ |
+| **exact_mappings** | A list of external database fields this slot's content could be exported to. |
 
-* **title** gets displayed in the first row of spreadsheet column; 
-* **name** is optional but may supply the database field name, if different from the title.
-* **description**, comments, and examples** properties and a few other properties get echoed in column display information when double-clicking on column header, and are also echoed in the Help menu "Reference Guide". 
-  * The **examples** property is an array of values which are displayed as a bulleted list.
-* **slot_uri** is an ontology id or URI that provides a unique semantic web identifier for this slot. (Was Ontology ID in DH <= v0.15.5
-* **range** or **any_of** structure of ranges indicate the kind of data this slot holds.
-* **required** if true means this field requires data value
-* **recommended** if true means this field is suggested for data entry but this is not required.
-* **exact_mappings** is a structure indicating which external database fields this slot's content could be exported to.
+Description, comments, and examples properties and a few other properties get echoed in column display information when double-clicking on column header, and are also echoed in the Help menu "Reference Guide". 
+
+_DataHarmonizer 0.15.5 used to have a "capitalize" field that would control capitalization of a given field with options [ lower | UPPER | Title ], but this functionality is now achieved by specifying _
+_{lower_case} or {UPPER_CASE} or {Title_Case} in **structured_pattern** field._
 
 ```
   specimen collector sample ID:
