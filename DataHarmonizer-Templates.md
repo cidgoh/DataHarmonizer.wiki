@@ -12,7 +12,7 @@ will generate a **schema.js** file in the same directory.  This script uses Link
 
 Note, if you want to validate a hand-edited schema.yaml from LinkML's perspective, you can use the gen_yaml program that is provided with LinkML runtime:
 
-`> gen_yaml schema.yaml`
+`> gen-yaml schema.yaml`
 
 will indicate whether schema.yaml is in good shape, testing a few things that the linkml.py script itself doesn't check. However, the error reporting if there is a problem can be very cryptic.
 
