@@ -6,9 +6,10 @@ DataHarmonizer provides spreadsheet data entry and validation templates as defin
 
 Before getting into the details, we should note LinkML's basic names for data schema parts:
 
-* A LinkML **class** is used to hold a spreadsheet template specification.
-* A LinkML class's **slot** holds a column (i.e. field) specification, so it controls the data entry and validation for a column cell.
-* A LinkML **enum** holds a flat or hierarchic list of categorical picklist values that can be used in one or more slots.
+* A LinkML **schema** contains classes, slots, enums, types, and settings as described below. 
+* A LinkML **class** is used to hold a spreadsheet template specification. It can define its own slots (fields), or draw from a common pool of slots that the schema provides for any template to use.
+* A LinkML **slot** holds a field specification, so it controls the data entry and validation for a spreadsheet column's cells.
+* A LinkML **enum** holds a flat or hierarchic list of categorical picklist values that can be used by one or more slots.
 * A LinkML **type** often corresponds to a database field datatype, and is referenced in a slot's **range** of acceptable values.
 
 ## Building schema.js
