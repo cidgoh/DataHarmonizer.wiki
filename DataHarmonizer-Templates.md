@@ -4,11 +4,11 @@ _This documentation is for DataHarmonizer version 1.0.0 and later.  For version 
 
 DataHarmonizer provides spreadsheet data entry and validation templates as defined by [LinkML schemas](https://linkml.io/).  It doesn't implement all of LinkML's functionality but it covers parts pertinent to tabular data management.  DataHarmonizer's **/templates/** folder contains individual folders, each dedicated to serving up the templates specified in its **schema.js** file, which is a browser-loadable javascript version of the native LinkML **schema.yaml** file in the same folder. The schema.js file provides DataHarmonizer with all the textual, datatype and other information used to compose each section and column of a user-editable spreadsheet.
 
-Before getting into the details, we should note LinkML's basic names for data schema parts:
+Before getting into the details, we should note LinkML's basic names for data schema parts as they relate to tabular spreadsheets:
 
-* A LinkML **schema** contains classes, slots, enums, types, and settings as described below. 
+* A LinkML **schema** may contain classes, slots, enums, types, and settings as described below. 
 * A LinkML **class** is used to hold a spreadsheet template specification. It can define its own slots (fields), or draw from a common pool of slots that the schema provides for any template to use.
-* A LinkML **slot** holds a field specification, so it controls the data entry and validation for a spreadsheet column's cells.
+* A LinkML **slot** holds a column field specification, so it controls the data entry and validation for a spreadsheet column's cells.
 * A LinkML **enum** holds a flat or hierarchic list of categorical picklist values that can be used by one or more slots.
 * A LinkML **type** often corresponds to a database field datatype, and is referenced in a slot's **range** of acceptable values.
 
@@ -38,40 +38,29 @@ Each templates/ subfolder typically includes:
 | **schema.yaml** | A YAML formatted file containing a LinkML specification for one or more spreadsheet templates, each represented as a LinkML class (which defines all columns and sections of columns for the spreadsheet), along with any necessary supporting LinkML "enums", "types", and "slots". |
 | **SOP.pdf** | Statement of Procedure document. Note, if this isn't included, a broken link will occur in Help menu's SOP link. |
 | **export.js** | Contains permitted export data formats, and any custom transformation case code that DataHarmonizer's generic field export options can't handle. |
+
+### DataHarmonizer schema.yaml generation
+
+Schema.yaml itself can be generated from spreadsheet files containing schema details.  One has the option of using LinkML's [Schemasheets](https://linkml.io/schemasheets/) or DataHarmonizer's tabular_to_schema.py script along with the following files. More information on this is on the [Managing schema.yaml](https://github.com/cidgoh/DataHarmonizer/wiki/Managing-schema.yaml) page.
+
+| file | description |
+| --- | --- |
 | **exampleInput/** | A folder containing spreadsheet data that tests validation success or failure cases. |
 | **schema_core.yaml** | Optional. A manually managed main LinkML schema file that schema_slots.yaml and schema_enums.yaml are merged with.  It contains custom data types, namespace prefixes, and settings. |
 | **schema_slots.tsv** | Optional. A list of all classes (templates) and their slot definition parts (fields). |
 | **schema_enums.tsv** | Optional. A list of all categorical selection lists used by the schema's slots. |
 
-For all the .tsv and .yaml files, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
-
-## Building schema.yaml via field and picklist tables
-
-A LinkML **schema.yaml** file can be maintained directly with a text editor or some other editing tool, but we have also allowed it to be generated as a function of a few other tabular files, making it easier to maintain via team editable Google Sheets for example. To do this, three files are required:
-
-- **schema_core.yaml** for specifying the necessary parts of a LinkML schema as a whole
-- **schema_slots.tsv**, a tab delimited text file for specifying templates and their fields (LinkML classes and their slots).
-- **schema_enums.tsv**, a tab delimited text file for specifying categorical pick lists that a field might require.
-
-The schema_slots.tsv and schema_enums.tsv files' first row contains LinkML slot names or DataHarmonizer friendly variants as described below.  Ensure that the field content of these files does not have extra carriage returns or line feeds (or spaces instead of tabs) as these likely will cause errors as they are read and compiled into schema.yaml.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return was copied over from in content of a spreadsheet cell text value.
-
-Examples of the Google Sheets sources for schema_slots.tsv and schema_enums.tsv files are in tabs of this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGeN-slots and CanCOGeN-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's [schema_slots.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_slots.tsv) and [schema_enums.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_enums.tsv) files, which are then processed along with [schema_core.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_core.yaml) to create [schema.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema.yaml)
-
-To generate or refresh **schema.yaml** from the above, run this in the template's directory:
-
-`> python3 ../../script/tabular_to_schema.py`
-
-## schema.yaml and schema_core.yaml structure
+## schema.yaml structure
 
 The **schema.yaml** contains a list of all possible templates for a folder, and supporting information.  For those who are building schema.yaml from the 3 tables above, the **schema_core.yaml** file populates schema.yaml's top level entities.  Generally schema.yaml (and schema_core.yaml) contain:
 
-* A generic resolvable URI for the schema, in this case a toy "example.com" one.
+* A generic resolvable URI for the schema.
 * A name and description for the schema.
 * An imports section that indicates below to include the LinkML built-in data types such as decimal and date.
 * A list of prefixes that may occur in ontology or other term IRI references.
 * Objects containing dictionaries of classes (templates), slots (fields), enumerations (pick lists), types (datatypes), and settings (search & replace key / values). 
 
-From the example schema_core.yaml below, the "CanCOGeN Covid-19" schema will be built, with one "CanCOGeN Covid-19" class (template) which DataHarmonizer will show in its menu system.  
+From the example schema_core.yaml below, the "CanCOGeN Covid-19" schema will be built, with one "CanCOGeN Covid-19" class (template) which DataHarmonizer will show in its menu system. **IMPORTANT**: DataHarmonizer will add each schema class as a template to its menu system if it finds that the class has an "**is_a**" relationship to the special "**dh_interface**" class. 
 
 ```
 id: https://example.com/CanCOGeN_Covid-19
@@ -91,8 +80,8 @@ id: https://example.com/CanCOGeN_Covid-19
         name: "CanCOGeN Covid-19"
         description: Canadian specification for Covid-19 clinical virus biosample data gathering
         is_a: dh_interface
-    slots: {}
-    enums: {}
+    slots: ...
+    enums: ...
     types:
       WhitespaceMinimizedString:
         name: "WhitespaceMinimizedString"
@@ -112,9 +101,8 @@ id: https://example.com/CanCOGeN_Covid-19
       lower_case: "[a-z\\W\\d_]*"
 ```
 
-As described later, the "slots: {}" and "enums: {}" dictionaries get filled in by the tabular_to_schema.py script which processes schema_slots.tsv and schema_enums.tsv content. 
+For As described later, the "slots: {}" and "enums: {}" dictionaries get filled in by the tabular_to_schema.py script which processes schema_slots.tsv and schema_enums.tsv content. 
 
-**IMPORTANT**: DataHarmonizer will add each schema class as a template to its menu system if it finds that the class has an "**is_a**" relationship to the special "**dh_interface**" class. 
 
 ## Data Types
 
