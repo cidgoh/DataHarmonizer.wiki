@@ -109,22 +109,20 @@ Enumerations are flat or hierarchic lists of categorical (nominal) choices a slo
 | **menu_4** | A 2nd tier menu item label |
 | **menu_5** | A 2nd tier menu item label |
 | **description** | A description of a menu choice. |
-| **EXPORT_...** | A possible export database field and value that this choice can be transformed to. |
+| **EXPORT_...** | A possible export database field and value that this choice can be transformed to. These get transformed into an enumeration item's **exact_mappings**. |
 
 In the future, DataHarmonizer will work with LinkML to extend the functionality of this so that menus can be compiled by dynamically fetching branches of ontologies during schema generation.
 
 ### EXPORT_ fields
 
-Template specification columns that are named **EXPORT_[export format keyword]** (e.g. EXPORT_GSAID) get translated into a simple export format data structure associated with each applicable template column field in data.js.  
+If this functionality is used, then in DataHarmonizer's "Export To ..." menu list there will be listed one or more data formats that a template's current spreadsheet data can be exported to.
 
-If the export format keyword is listed in main.js at top in the TEMPLATES dictionary, its dictionary key becomes a menu option under the DataHarmonizer "Export To ..." menu list.
+If an EXPORT_XYZ column is at top of the schema_slots.tsv file, the XYZ part becomes an export format menu option under the DataHarmonizer "Export To ..." menu list, and particular slot entries for this column get added to that slot's **exact_mappings** dictionary, to guide which target columns that source template column values end up in.
 
-* For DataHarmonizer template column field specifications, a value in an EXPORT_[export format keyword] column field is treated as an export format column name to export the template spreadsheet's column field data to.
-* Similarly, for template select and multiple select values, a value in an EXPORT_[export format keyword] will cause a source field to be transformed into given target export field.
+If an EXPORT_XYZ column is at top of the schema_enums.tsv file, then an enumeration item choice will get an **exact_mapping** entry prefixed by "XYZ:" pointing to the target database and field.
 
 Two additional features enable many common transform tasks:
 * A semicolon ";" symbol existing in an EXPORT_ field value will cause the source template's field value to be channeled to the multiple export fields separated by the semicolon. If an export field target is mentioned on multiple field specification rows of the template, then the values of the source fields, if any, will be concatenated into the export target field, in order (with delimiters as placeholders for any empty component values).
 * In addition, if a targeted export field is specified as a key:value pair, i.e. "[export field name]:[string]" format, then the input field value will be transformed to the given export string value. This allows conversion of values from source to export, and is pertinent to selection lists choices that vary across systems but which are semantically equivalent.
 
-There are inevitably export data transformation cases that the above functionality can't handle.  For this custom coding in an **export.js** file is required. Documentation on this coming soon!
-
+There are inevitably export data transformation cases that the above functionality can't handle.  For this custom coding in an **export.js** file is required.
