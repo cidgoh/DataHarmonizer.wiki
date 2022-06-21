@@ -63,7 +63,7 @@ To generate or refresh **schema.yaml** from the above, run this in the template'
 
 ## schema.yaml and schema_core.yaml structure
 
-The **schema.yaml** contains a list of all possible templates for that folder, and supporting information.  For those who are building schema.yaml from the 3 tables above, the **schema_core.yaml** file populates schema.yaml's top level entities.  Generally schema.yaml and schema_core.yaml contain:
+The **schema.yaml** contains a list of all possible templates for a folder, and supporting information.  For those who are building schema.yaml from the 3 tables above, the **schema_core.yaml** file populates schema.yaml's top level entities.  Generally schema.yaml (and schema_core.yaml) contain:
 
 * A generic resolvable URI for the schema, in this case a toy "example.com" one.
 * A name and description for the schema.
@@ -280,73 +280,6 @@ Often there is a need to specify a number specifically, such as an age at time o
 ![Advanced bin functionality](https://raw.githubusercontent.com/cidgoh/DataHarmonizer/master/images/widgets/numeric_unit_bin.jpg)
 
 The key to activating this functionality is in the field names.  Given a field name "X", having special field names "X unit", and "X bin" will trigger this function. The unit field is optional, and is a bit of a hack.  If one includes "month" in it, then the numeric field entry will be multiplied by 12 (months) in order to find the right bin to fit it in.  In the future a better way of providing semantics and field connectivity will be offered.
-
-
-### Template field (slot) specification:
-
-Previously the content of schema.yaml was described.  To fashion schema.yaml from lists of slots and enumerations we need to detail the structure of schema_slots.tsv and schema_enums.tsv .
-
-#### schema_slots.tsv
-
-| property | description |
-| -- | -- |
-| **class_name** | a semi-colon delimited list of classes (templates) that the current row applies to. (It will be reused row-by-row until it is set by a different value on a subsequent row). |
-| **slot_group** | A user-friendly section label that this slot will be listed under in the two row header DataHarmonizer user interface. |
-| **slot_uri** | an ontology id or URI that provides a unique semantic web identifier for this slot. (_Was Ontology ID in DH <= v0.15.5_) |
-| **title** | A user-friendly label that gets displayed in the second row of spreadsheet column |
-| **name** | optional but may supply the database field name, if different from the title. (In the template code title will be copied into empty name entries.) |
-| **range** | A data type that a slot value validates to, which can be a date, decimal, a picklist menu name of categorical choices, etc. |
-| **range_2** | An additional data type that a slot value validates to, which can include a semi-colon delimited list of other picklist menus. This and the range field are converted into the "any_of" structure of range specifications.  This enables a menu of metadata values like "Missing", "Not Collected" etc. |
-| **identifier** | If true means this field value should be unique within the column (of tabular data). |
-| **multivalued** | If true then more than one value is allowed for this field.  Multiple values are usually delimited by semi-colons. |
-| **required** | If true means this field requires a data value. |
-| **recommended** | If true means this field is suggested for data entry but this is not required. |
-| **minimum_value** | Contains a minimum numeric number that a decimal or integer value can take on. Can also include dates to test against, including the special value "{today}"  See **todos** reference above. |
-| **maximum_value** | Contains a maximum numeric number that a decimal or integer value can take on. . Can also include dates to test against, including the special value "{today}". See **todos** reference above. |
-| pattern | A regular expression to validate a field's textual content by.  Include ^ and $ start and end of line qualifiers for full string match.  Example simple email validation: ^\S+@\S+\.\S+$ |
-| **structured_pattern** | A LinkML system for specifying strings containing regular expression pattern names which are compiled into a pattern.  Takes advantage of search and replace operations of names stored in a schema's **settings** dictionary.
-| **description** | Helpful description of what field is about. Available in column help info. |
-| **comments** | Data entry guidance for a field.  Available in column help info. |
-| **examples** | An array of values which are displayed as a bulleted list in column help info. |
-| **EXPORT_...** | A list of 0 or more export target columns that provide instructions for mapping to external database fields. Each becomesan export template option. |
-
-
-The class_name field's ability to list several classes allows:
-
-* Two classes in the same row to have an identical slot specification, which will be provided in the schema's "slots" dictionary.
-* A slot (field) and its specification can be listed for one class on one row, and on the next row mention the same slot for a different class. The tabular_to_schema.py script will tease out what is common in the two slots and will store that in the generic slot definition, and meanwhile place the properties unique to each class in the class's respective slot_usage entry for that slot.
-
-#### schema_enums.tsv:
-
-<google-sheets-html-origin><style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--></style>
-
-title | meaning | menu_1 | menu_2 | menu_3 | menu_4 | menu_5 | description | EXPORT_GISAID | EXPORT_CNPHI | EXPORT_NML_LIMS | EXPORT_BIOSAMPLE | EXPORT_VirusSeq_Portal | ontology label | definition | definition source | exact synonym | broad synonym | narrow synonym | Parental Term | Parental Term URL | Issues / Status | Other |   |   |  
-
-| property | description |
-| title | Title of enumeration (menu) of categorical choices. |
-| -- | -- |
-| -- | -- |
-| -- | -- |
-| -- | -- |
-| -- | -- |
-| -- | -- |
-| -- | -- |
-
-### EXPORT_ fields
-
-Template specification columns that are named **EXPORT_[export format keyword]** (e.g. EXPORT_GSAID) get translated into a simple export format data structure associated with each applicable template column field in data.js.  
-
-If the export format keyword is listed in main.js at top in the TEMPLATES dictionary, its dictionary key becomes a menu option under the DataHarmonizer "Export To ..." menu list.
-
-* For DataHarmonizer template column field specifications, a value in an EXPORT_[export format keyword] column field is treated as an export format column name to export the template spreadsheet's column field data to.
-* Similarly, for template select and multiple select values, a value in an EXPORT_[export format keyword] will cause a source field to be transformed into given target export field.
-
-Two additional features enable many common transform tasks:
-* A semicolon ";" symbol existing in an EXPORT_ field value will cause the source template's field value to be channeled to the multiple export fields separated by the semicolon. If an export field target is mentioned on multiple field specification rows of the template, then the values of the source fields, if any, will be concatenated into the export target field, in order (with delimiters as placeholders for any empty component values).
-* In addition, if a targeted export field is specified as a key:value pair, i.e. "[export field name]:[string]" format, then the input field value will be transformed to the given export string value. This allows conversion of values from source to export, and is pertinent to selection lists choices that vary across systems but which are semantically equivalent.
-
-There are inevitably export data transformation cases that the above functionality can't handle.  For this custom coding in an **export.js** file is required. Documentation on this coming soon!
-
 
 ## Testing and using templates
 
