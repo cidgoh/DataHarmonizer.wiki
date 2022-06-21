@@ -290,7 +290,7 @@ Previously the content of schema.yaml was described.  To fashion schema.yaml fro
 
 | property | description |
 | -- | -- |
-| class_name | a semi-colon delimited list of classes (templates) that the current row applies to. (It will be reused row-by-row until it is set by a different value on a subsequent row). In this way one can mention a field and its specification for one class on one row, and on the next row mention the same field for a different class.  the tabular_to_schema.py script will tease out what is common in the two fields and will store that in the generic slot definition, and meanwhile place the properties unique to each class in the class's respective slot_usage entry for that slot. |
+| class_name | a semi-colon delimited list of classes (templates) that the current row applies to. (It will be reused row-by-row until it is set by a different value on a subsequent row). |
 | **slot_group** | A user-friendly section label that this slot will be listed under in the two row header DataHarmonizer user interface. |
 | **slot_uri** | an ontology id or URI that provides a unique semantic web identifier for this slot. (_Was Ontology ID in DH <= v0.15.5_) |
 | **title** | A user-friendly label that gets displayed in the second row of spreadsheet column |
@@ -309,6 +309,12 @@ Previously the content of schema.yaml was described.  To fashion schema.yaml fro
 | **comments** | Data entry guidance for a field.  Available in column help info. |
 | **examples** | An array of values which are displayed as a bulleted list in column help info. |
 | **EXPORT_...** | A list of 0 or more export target columns that provide instructions for mapping to external database fields. Each becomesan export template option. |
+
+
+The class_name field's ability to list several classes allows:
+
+* Two classes in the same row to have an identical slot specification, which will be provided in the schema's "slots" dictionary.
+* A slot (field) and its specification can be listed for one class on one row, and on the next row mention the same slot for a different class. The tabular_to_schema.py script will tease out what is common in the two slots and will store that in the generic slot definition, and meanwhile place the properties unique to each class in the class's respective slot_usage entry for that slot.
 
 #### schema_enums.tsv template picklist (enums) specification:
 
