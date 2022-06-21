@@ -24,9 +24,9 @@ _Note that DataHarmonizer <=0.15.5 only allowed one template per template folder
 
 Note, if you want to validate a hand-edited schema.yaml from LinkML's perspective, you can use the gen_yaml program that is provided with LinkML runtime:
 
-`> gen-yaml schema.yaml`
+`> gen-linkml --format yaml schema.yaml`
 
-This will indicate whether schema.yaml is in good shape by outputting a textual display of the schema. It tests a few things that the linkml.py script itself doesn't check. However, it may have cryptic error reporting (e.g. no line number for problem encountered).
+This will indicate whether schema.yaml is in good shape by outputting a textual display of the schema. It tests a few things that the linkml.py script itself doesn't check.
 
 ## Template folder file overview
 
