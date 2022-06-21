@@ -3,21 +3,21 @@
 A LinkML **schema.yaml** file can be maintained directly with a text editor or some other editing tool, but there are a few ways to generate schema.yaml from specifications held in team editable Google Sheets for example, making it easier to maintain:
 
 * LinkML offers a [Schemasheets](https://linkml.io/schemasheets/) spreadsheet method.
-* DataHarmonizer has a similar system pitched at users without any LinkML experience, but which still requires a bit of programmer-level setup.  To do this, three files are required which can be kept in a template folder alongside schema.yaml etc.
+* DataHarmonizer has a similar system pitched at users without any LinkML experience, but which still requires a bit of programmer-level setup.  Three files are required which can be kept in a template folder alongside schema.yaml etc.
 
 - **schema_core.yaml** for specifying the necessary parts of a LinkML schema as a whole
 - **schema_slots.tsv**, a tab delimited text file for specifying templates and their fields (LinkML classes and their slots).
 - **schema_enums.tsv**, a tab delimited text file for specifying categorical pick lists that a field might require.
 
-For all the .tsv and .yaml files, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
+To generate or refresh **schema.yaml** from the above, run this in the template's directory:
+
+`> python3 ../../script/tabular_to_schema.py`
+
+For the .tsv and .yaml files, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
 
 The schema_slots.tsv and schema_enums.tsv files' first row contains LinkML slot names or DataHarmonizer friendly variants as described below.  Ensure that the field content of these files does not have extra carriage returns or line feeds (or spaces instead of tabs) as these likely will cause errors as they are read and compiled into schema.yaml.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return was copied over from in content of a spreadsheet cell text value.
 
 Examples of the Google Sheets sources for schema_slots.tsv and schema_enums.tsv files are in tabs of this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGeN-slots and CanCOGeN-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's [schema_slots.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_slots.tsv) and [schema_enums.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_enums.tsv) files, which are then processed along with [schema_core.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_core.yaml) to create [schema.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema.yaml)
-
-To generate or refresh **schema.yaml** from the above, run this in the template's directory:
-
-`> python3 ../../script/tabular_to_schema.py`
 
 From the example schema_core.yaml below, the "CanCOGeN Covid-19" schema will be built, with one "CanCOGeN Covid-19" class (template) which DataHarmonizer will show in its menu system.  
 
@@ -60,13 +60,11 @@ id: https://example.com/CanCOGeN_Covid-19
       lower_case: "[a-z\\W\\d_]*"
 ```
 
-As described later, the "slots: {}" and "enums: {}" dictionaries get filled in by the tabular_to_schema.py script which processes schema_slots.tsv and schema_enums.tsv content. 
+As described below, the "slots: {}" and "enums: {}" dictionaries get filled in by the tabular_to_schema.py script which processes schema_slots.tsv and schema_enums.tsv content. 
 
 **IMPORTANT**: DataHarmonizer will add each schema class as a template to its menu system if it finds that the class has an "**is_a**" relationship to the special "**dh_interface**" class. 
 
 ### Template field (slot) specification:
-
-Previously the content of schema.yaml was described.  To fashion schema.yaml from lists of slots and enumerations we need to detail the structure of schema_slots.tsv and schema_enums.tsv .
 
 #### schema_slots.tsv
 
@@ -92,7 +90,6 @@ Previously the content of schema.yaml was described.  To fashion schema.yaml fro
 | **examples** | An array of values which are displayed as a bulleted list in column help info. |
 | **EXPORT_...** | A list of 0 or more export target columns that provide instructions for mapping to external database fields. Each becomesan export template option. |
 
-
 The class_name field's ability to list several classes allows:
 
 * Two classes in the same row to have an identical slot specification, which will be provided in the schema's "slots" dictionary.
@@ -100,19 +97,20 @@ The class_name field's ability to list several classes allows:
 
 #### schema_enums.tsv:
 
-<google-sheets-html-origin><style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--></style>
-
-title | meaning | menu_1 | menu_2 | menu_3 | menu_4 | menu_5 | description | EXPORT_GISAID | EXPORT_CNPHI | EXPORT_NML_LIMS | EXPORT_BIOSAMPLE | EXPORT_VirusSeq_Portal | ontology label | definition | definition source | exact synonym | broad synonym | narrow synonym | Parental Term | Parental Term URL | Issues / Status | Other |   |   |  
+Enumerations are flat or hierarchic lists of categorical (nominal) choices a slot can have in its range (value).   
 
 | property | description |
-| title | Title of enumeration (menu) of categorical choices. |
-| -- | -- |
-| -- | -- |
-| -- | -- |
-| -- | -- |
-| -- | -- |
-| -- | -- |
-| -- | -- |
+| **title** | Title of enumeration (menu) of categorical choices. |
+| **meaning** | A curie or IRI of an ontology term that clarifies this item's semantic meaning. |
+| **menu_1** | An enumeration item's label - this is at the top-level of a hierarchic menu |
+| **menu_2** | A 2nd tier menu item label |
+| **menu_3** | A 2nd tier menu item label |
+| **menu_4** | A 2nd tier menu item label |
+| **menu_5** | A 2nd tier menu item label |
+| **description** | A description of a menu choice. |
+| **EXPORT_...** | A possible export database field and value that this choice can be transformed to. |
+
+In the future, DataHarmonizer will work with LinkML to extend the functionality of this so that menus can be compiled by dynamically fetching branches of ontologies during schema generation.
 
 ### EXPORT_ fields
 
