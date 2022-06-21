@@ -105,9 +105,9 @@ Enumerations are flat or hierarchic lists of categorical (nominal) choices a slo
 | **meaning** | A curie or IRI of an ontology term that clarifies this item's semantic meaning. |
 | **menu_1** | An enumeration item's label - this is at the top-level of a hierarchic menu |
 | **menu_2** | A 2nd tier menu item label |
-| **menu_3** | A 2nd tier menu item label |
-| **menu_4** | A 2nd tier menu item label |
-| **menu_5** | A 2nd tier menu item label |
+| **menu_3** | A 3rd tier menu item label |
+| **menu_4** | A 4th tier menu item label |
+| **menu_5** | A 5th tier menu item label |
 | **description** | A description of a menu choice. |
 | **EXPORT_...** | A possible export database field and value that this choice can be transformed to. These get transformed into an enumeration item's **exact_mappings**. |
 
@@ -117,7 +117,7 @@ In the future, DataHarmonizer will work with LinkML to extend the functionality 
 
 If this functionality is used, then in DataHarmonizer's "Export To ..." menu list there will be listed one or more data formats that a template's current spreadsheet data can be exported to.
 
-If an EXPORT_XYZ column is at top of the schema_slots.tsv file, the XYZ part becomes an export format menu option under the DataHarmonizer "Export To ..." menu list, and particular slot entries for this column get added to that slot's **exact_mappings** dictionary, to guide which target columns that source template column values end up in.
+If an EXPORT_XYZ column is at top of the schema_slots.tsv file, the XYZ part becomes an export format menu option under the DataHarmonizer "Export To ..." menu list, and values in this column get added to respective slot's **exact_mappings** dictionary, to guide which target columns that source template column values end up in.
 
 If an EXPORT_XYZ column is at top of the schema_enums.tsv file, then an enumeration item choice will get an **exact_mapping** entry prefixed by "XYZ:" pointing to the target database and field.
 
