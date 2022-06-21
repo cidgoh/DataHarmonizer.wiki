@@ -105,7 +105,7 @@ As described in [Managing schema.yaml](https://github.com/cidgoh/DataHarmonizer/
 
 ## Data Types
 
-The data types available for a slot to reference and which control user interface functionality are listed in the schema.js **types** dictionary.  It reflects custom types specified in the schema.yaml types dictionary as well as the generic linkml:types which should be set in the imports section.  The schema_core.yaml file contributes to both these type sources.
+The data types available for a slot to reference and which control user interface functionality are listed in the schema.js **types** dictionary.  (It reflects custom types specified in the schema.yaml types dictionary as well as the generic linkml:types which should be set in the imports section.  The schema_core.yaml file contributes to both these type sources.)
 
 The **types** object should include the **WhitespaceMinimizedString** shown above (it translates to the XML xsd:token data type). This enables slots that hold strings to use it as their range especially in the case where a string field is stored in a tab or comma separated tabular dataset field.
 
