@@ -100,6 +100,7 @@ The class_name field's ability to list several classes allows:
 Enumerations are flat or hierarchic lists of categorical (nominal) choices a slot can have in its range (value).   
 
 | property | description |
+| -- | -- |
 | **title** | Title of enumeration (menu) of categorical choices. |
 | **meaning** | A curie or IRI of an ontology term that clarifies this item's semantic meaning. |
 | **menu_1** | An enumeration item's label - this is at the top-level of a hierarchic menu |
