@@ -286,7 +286,7 @@ The key to activating this functionality is in the field names.  Given a field n
 
 Previously the content of schema.yaml was described.  To fashion schema.yaml from lists of slots and enumerations we need to detail the structure of schema_slots.tsv and schema_enums.tsv .
 
-#### schema_slots.tsv 
+#### schema_slots.tsv
 
 | property | description |
 | -- | -- |
@@ -316,9 +316,21 @@ The class_name field's ability to list several classes allows:
 * Two classes in the same row to have an identical slot specification, which will be provided in the schema's "slots" dictionary.
 * A slot (field) and its specification can be listed for one class on one row, and on the next row mention the same slot for a different class. The tabular_to_schema.py script will tease out what is common in the two slots and will store that in the generic slot definition, and meanwhile place the properties unique to each class in the class's respective slot_usage entry for that slot.
 
-#### schema_enums.tsv template picklist (enums) specification:
+#### schema_enums.tsv:
 
-coming soon ...
+<google-sheets-html-origin><style type="text/css"><!--td {border: 1px solid #ccc;}br {mso-data-placement:same-cell;}--></style>
+
+title | meaning | menu_1 | menu_2 | menu_3 | menu_4 | menu_5 | description | EXPORT_GISAID | EXPORT_CNPHI | EXPORT_NML_LIMS | EXPORT_BIOSAMPLE | EXPORT_VirusSeq_Portal | ontology label | definition | definition source | exact synonym | broad synonym | narrow synonym | Parental Term | Parental Term URL | Issues / Status | Other |   |   |  
+
+| property | description |
+| title | Title of enumeration (menu) of categorical choices. |
+| -- | -- |
+| -- | -- |
+| -- | -- |
+| -- | -- |
+| -- | -- |
+| -- | -- |
+| -- | -- |
 
 ### EXPORT_ fields
 
