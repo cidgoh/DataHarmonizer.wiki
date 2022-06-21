@@ -290,7 +290,7 @@ Previously the content of schema.yaml was described.  To fashion schema.yaml fro
 
 | property | description |
 | -- | -- |
-| class_name | a semi-colon delimited list of classes (templates) that the current row applies to. (It will be reused row-by-row until it is set by a different value on a subsequent row). |
+| **class_name** | a semi-colon delimited list of classes (templates) that the current row applies to. (It will be reused row-by-row until it is set by a different value on a subsequent row). |
 | **slot_group** | A user-friendly section label that this slot will be listed under in the two row header DataHarmonizer user interface. |
 | **slot_uri** | an ontology id or URI that provides a unique semantic web identifier for this slot. (_Was Ontology ID in DH <= v0.15.5_) |
 | **title** | A user-friendly label that gets displayed in the second row of spreadsheet column |
