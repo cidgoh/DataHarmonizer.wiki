@@ -250,6 +250,8 @@ Field picklist menus are stored in a schema's **enums** dictionary with picklist
 ```
 The text property isn't necessary if spelled out as the object's key label too.
 
+The LinkML development team is working on a command line option for precompiling selected ontology terms or branches into schema enumerations that will immediately appear as picklist options in DataHarmoizer.  There is the potential for live lookup of such terms but occasionally online lookup services are unreliable.
+
 ### Date Precision
 
 Often the date or date and time of an event such as sample collection is recorded to some degree of precision.  However database date and datetime types usually don't have any formal way of incorporating that precision information.  We have provided one way of enabling precision to be specified which also causes entered dates to be normalized to some extent on loading of a dataset.  The mechanism is fairly simple: if a specification supplies an ISO 8601 date field, like "**sample collection date**" then if one also includes the same field with a " unit" suffix, i.e. "**sample collection date unit**", then DH will take this as a signal to apply the following normalization mechanism:
