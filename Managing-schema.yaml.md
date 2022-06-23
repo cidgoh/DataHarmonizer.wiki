@@ -17,7 +17,7 @@ For the .tsv and .yaml files, although UTF8 characters are generally acceptable,
 
 ### schema_core.yaml specification:
 
-As mentioned in the [template intro](https://github.com/cidgoh/DataHarmonizer/wiki/DataHarmonizer-Templates), the schema.yaml contains a list of all possible templates for a folder, and supporting information. For those who are building schema.yaml from the 3 files above, the schema_core.yaml file populates schema.yaml's top level entities. Generally for DataHarmonizer the schema.yaml (and schema_core.yaml) contain:
+As mentioned in the [template intro](https://github.com/cidgoh/DataHarmonizer/wiki/DataHarmonizer-Templates), the schema_core.yaml contains a list of all possible templates for a folder, and supporting information. For those who are building schema.yaml from the 3 files above, the schema_core.yaml file populates schema.yaml's top level entities, including:
 
 * A generic resolvable URI for the schema.
 * A name and description for the schema.
