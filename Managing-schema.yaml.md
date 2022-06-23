@@ -15,9 +15,7 @@ To generate or refresh **schema.yaml** from the above, run this in the template'
 
 For the .tsv and .yaml files, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
 
-The schema_slots.tsv and schema_enums.tsv files' first row contains LinkML slot names or DataHarmonizer friendly variants as described below.  Ensure that the field content of these files does not have extra carriage returns or line feeds (or spaces instead of tabs) as these likely will cause errors as they are read and compiled into schema.yaml.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return was copied over from in content of a spreadsheet cell text value.
-
-Examples of the Google Sheets sources for schema_slots.tsv and schema_enums.tsv files are in tabs of this table of [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500).  For example, the CanCOGeN-slots and CanCOGeN-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's [schema_slots.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_slots.tsv) and [schema_enums.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_enums.tsv) files, which are then processed along with [schema_core.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_core.yaml) to create [schema.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema.yaml)
+### schema_core.yaml specification:
 
 From the example schema_core.yaml below, the "CanCOGeN Covid-19" schema will be built, with one "CanCOGeN Covid-19" class (template) which DataHarmonizer will show in its menu system.  
 
@@ -60,11 +58,15 @@ id: https://example.com/CanCOGeN_Covid-19
       lower_case: "[a-z\\W\\d_]*"
 ```
 
-As described below, the "slots: {}" and "enums: {}" dictionaries get filled in by the tabular_to_schema.py script which processes schema_slots.tsv and schema_enums.tsv content. 
+As described below, the "slots: {}" and "enums: {}" dictionaries get filled in by the tabular_to_schema.py script which processes schema_slots.tsv and schema_enums.tsv content.  These files can be managed as tabs in a Google spreadsheet, for example in [viral pathogen data collection standards](https://docs.google.com/spreadsheets/d/1jPQAIJcL_xa3oBVFEsYRGLGf7ESTOwzsTSjKZ-0CTYE#gid=831092500) the CanCOGeN-slots and CanCOGeN-enums tabs are copied in their entirety into the tab delimited /template/canada_covid19/ folder's [schema_slots.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_slots.tsv) and [schema_enums.tsv](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_enums.tsv) files, which are then processed along with [schema_core.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema_core.yaml) to create [schema.yaml](https://github.com/cidgoh/DataHarmonizer/blob/master/template/canada_covid19/schema.yaml)
 
 **IMPORTANT**: DataHarmonizer will add each schema class as a template to its menu system if it finds that the class has an "**is_a**" relationship to the special "**dh_interface**" class. 
 
-### Template field (slot) specification:
+### Template slot (field) specification:
+
+A slot specification lists the slot name, description, range of possible values, mappings, required or recommended status, etc.  If the slot offers a menu of choices, that menu is contained in the enums dictionary, specified by schema_enums.tsv.
+
+The schema_slots.tsv and schema_enums.tsv files' first row contains LinkML slot names or DataHarmonizer friendly variants as described below.  Ensure that the field content of these files does not have extra carriage returns or line feeds (or spaces instead of tabs) as these likely will cause errors as they are read and compiled into schema.yaml.  Erroneous line feeds can be detected when viewing either .tsv file by seeing if text from one row appears on next row even when "word wrap" feature is turned off in a text editor - an indication that a carriage return was copied over from in content of a spreadsheet cell text value.
 
 #### schema_slots.tsv
 
