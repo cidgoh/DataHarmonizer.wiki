@@ -1,1 +1,1 @@
-DataHarmonizer comes packaged with a variety of data entry templates, which usually also include one or more export format specifications that users can choose from.  Documentation for developing new or customized spreadsheet templates is provided here.
+A DataHarmonizer stand-alone release comes packaged with a variety of data entry templates, which usually also include one or more export format specifications that users can choose from.  Documentation for developing new or customized spreadsheet templates is provided here.
