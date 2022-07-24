@@ -14,7 +14,7 @@ Make sure you have the appropriate template loaded (select your template by clic
 - Available **[here](https://docs.google.com/document/d/e/2PACX-1vR4UkqrLaj1-9jxmrNk9mZ4S4Siim8onPHqgdXKd9m1lOroXmekClfPsXlqgFDio1rWZW7lHArSAbOg/pub)**
 
 **Offline Version:**
-- Located in the DataHarmonizer source files under **template > canada_covid19 > [SOP.pdf](https://github.com/Public-Health-Bioinformatics/DataHarmonizer/blob/master/template/canada_covid19/SOP.pdf)**
+- Located in the DataHarmonizer source files under **template > canada_covid19 > [SOP.pdf](https://github.com/cidgoh/DataHarmonizer/blob/master/web/templates/canada_covid19/SOP.pdf)**
 
 
 ## PHa4GE SARS-CoV-2 SOP
@@ -23,4 +23,4 @@ Make sure you have the appropriate template loaded (select your template by clic
 - Available **[here](https://docs.google.com/document/d/1SwGU7qS9EL6V-r4OUKzjCrUYb6Fqwg6l2lrennWZ_GY/edit?usp=sharing)**
 
 **Offline Version:**
-- Located in the DataHarmonizer source files under **template > pha4ge > [SOP.pdf](https://github.com/Public-Health-Bioinformatics/DataHarmonizer/blob/master/template/pha4ge/SOP.pdf)**
+- Located in the DataHarmonizer source files under **template > pha4ge > [SOP.pdf](https://github.com/cidgoh/DataHarmonizer/blob/master/web/templates/pha4ge/SOP.pdf)**
