@@ -286,11 +286,11 @@ The key to activating this functionality is in the field names.  Given a field n
 
 A number of templates are hard-coded into the DataHarmonizer menu system (see templates/menu.js), but one can load a template that is not in the menu by using the following URL pattern with "template" parameter:
 
-    //[path to DataHarmonizer app folder]/DataHarmonizer/index.html?template=[template folder name]/[template name]
+    //[DataHarmonizer app path folder]/index.html?template=[template folder name]/[template name]
 
 For example, local file reference
 
-    file:///Users/[path to DataHarmonizer app folder]/DataHarmonizer/index.html?template=gisaid/GISAID
+    file:///Users/[DataHarmonizer app path folder]/index.html?template=gisaid/GISAID
 
 or web URL
 
