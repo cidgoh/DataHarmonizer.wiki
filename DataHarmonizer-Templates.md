@@ -286,16 +286,16 @@ The key to activating this functionality is in the field names.  Given a field n
 
 A number of templates are hard-coded into the DataHarmonizer menu system (see templates/menu.js), but one can load a template that is not in the menu by using the following URL pattern with "template" parameter:
 
-    //[path to DataHarmonizer app folder]/DataHarmonizer/main.html?template=[template folder name]/[template name]
+    //[path to DataHarmonizer app folder]/DataHarmonizer/index.html?template=[template folder name]/[template name]
 
 For example, local file reference
 
-    file:///Users/[path to DataHarmonizer app folder]/DataHarmonizer/main.html?template=gisaid/GISAID
+    file:///Users/[path to DataHarmonizer app folder]/DataHarmonizer/index.html?template=gisaid/GISAID
 
 or web URL
 
-    http://genepio.org/DataHarmonizer/main.html?template=gisaid/GISAID
+    http://genepio.org/DataHarmonizer/index.html?template=gisaid/GISAID
 
 can be used to access the GISAID template in the DataHarmonizer /template/gisaid/ folder. 
 
-This enables development and use of customized or new templates. _Note: DataHarmonizer <=0.15.5 only needed the template folder name, but as we can now store multiple templates in a template folder, the template name must be specified too._
+This enables development and use of customized or new templates. _Note: DataHarmonizer <=0.15.5 only needed the template folder name, but as we can now store multiple templates in a template folder, the template folder name must be specified too._
