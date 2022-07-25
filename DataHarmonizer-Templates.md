@@ -2,7 +2,7 @@ _This documentation is for DataHarmonizer version 1.0.0 and later.  For version 
 
 ## DataHarmonizer LinkML Template file structure
 
-DataHarmonizer provides spreadsheet data entry and validation templates as defined by [LinkML schemas](https://linkml.io/).  It doesn't implement all of LinkML's functionality but it covers parts pertinent to tabular data management.  DataHarmonizer's **/templates/** folder contains individual folders, each dedicated to serving up the templates specified in its **schema.js** file, which is a browser-loadable javascript  near 1-1 version of the native LinkML **schema.yaml** file in the same folder. The schema.js file provides DataHarmonizer with all the textual, datatype and other information used to compose each section and column (field) and picklists of a user-editable spreadsheet.
+DataHarmonizer provides spreadsheet data entry and validation templates as defined by [LinkML schemas](https://linkml.io/).  It doesn't implement all of LinkML's functionality but it covers parts pertinent to tabular data management.  DataHarmonizer's **/web/templates/** folder contains working examples of individual folders, each dedicated to serving up the templates specified in its LinkML **schema.js** file, which is a browser-loadable javascript near 1-1 version of the native LinkML **schema.yaml** file in the same folder. The schema.js file provides DataHarmonizer with all the textual, datatype and other information used to compose each section and column (field) and picklists of a user-editable spreadsheet.
 
 Before getting into the details, we should note LinkML's basic names for data schema parts as they relate to tabular spreadsheets:
 
@@ -18,7 +18,7 @@ The command line [/script/linkml.py](https://github.com/cidgoh/DataHarmonizer/bl
 
 `> python3 ../../script/linkml.py -i schema.yaml`
 
-will generate a **schema.js** file in the same directory (the -i input parameter allows selection of source LinkML schema files having different names but the output is always schema.js).  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script adds the template(s) in schema.js to the DataHarmonizer templates menu.  It creates the **/template/menu.js** script if needed, and then augments or updates the list of templates it contains with the schema template(s) being generated.
+will generate a **schema.js** file in the same directory (the -i input parameter allows selection of source LinkML schema files having different names but the output is always schema.js).  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script adds the template(s) in schema.js to the DataHarmonizer templates menu.  It creates the **/web/template/menu.json** script if needed, and then augments or updates the list of templates it contains with the schema template(s) being generated.
 
 _Note that DataHarmonizer <=0.15.5 only allowed one template per template folder (in data.js), while the LinkML specification brings the ability to have multiple templates in a single schema.yaml specification, with the sharing of fields and picklists._
 
@@ -30,7 +30,7 @@ This will indicate whether schema.yaml is in good shape by outputting a textual 
 
 ## Template folder file overview
 
-Each templates/ subfolder typically includes:
+Each web/templates/ subfolder typically includes:
 
 | file | description |
 | --- | --- |
@@ -284,7 +284,7 @@ The key to activating this functionality is in the field names.  Given a field n
 
 ## Testing and using templates
 
-A number of templates are hard-coded into the DataHarmonizer menu system (see templates/menu.js), but one can load a template that is not in the menu by using the following URL pattern with "template" parameter:
+A number of templates are hard-coded into the DataHarmonizer menu system (see web/templates/menu.json), but one can load a template that is not in the menu by using the following URL pattern with "template" parameter:
 
     //[DataHarmonizer app path folder]/index.html?template=[template folder name]/[template name]
 
