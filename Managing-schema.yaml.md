@@ -11,7 +11,7 @@ A LinkML **schema.yaml** file can be maintained directly with a text editor or s
 
 To generate or refresh **schema.yaml** from the above, run this in the template's directory:
 
-`> python3 ../../script/tabular_to_schema.py`
+`> python3 ../../../script/tabular_to_schema.py`
 
 For the .tsv and .yaml files, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
 
@@ -31,6 +31,7 @@ From the example schema_core.yaml below, the "CanCOGeN Covid-19" schema will be 
 id: https://example.com/CanCOGeN_Covid-19
     name: CanCOGeN_Covid-19
     description: ""
+    version: "1.0.0"
     imports:
       - "linkml:types"
     prefixes:
