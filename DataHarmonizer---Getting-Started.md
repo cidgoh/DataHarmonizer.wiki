@@ -1,6 +1,11 @@
 # Getting Started with the DataHarmonizer
 
-## editCopyPastDelete
+### Table of Contents
+
+- [Basic Operations](#editCopyPastDelete)
+- [Change Template](#editCopyPastDelete)
+
+## Basic Operations <editCopyPastDelete>
 
 The DataHarmonizer contextual data collection template
  and validator application enables users to enter data as
@@ -11,7 +16,7 @@ The DataHarmonizer contextual data collection template
 
 ![edit copy paste delete](https://github.com/cidgoh/DataHarmonizer/blob/master/images/editCopyPasteDelete.gif)
 
-## changeTemplate
+## Change Template <changeTemplate>
 
 The default template loaded is the "CanCOGeN Covid-19" 
 template. To change the spreadsheet template, select the  white text box to the right of **Template**, it always 
