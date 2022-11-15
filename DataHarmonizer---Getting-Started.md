@@ -1,6 +1,6 @@
 # Getting Started with the DataHarmonizer
 
-### Table of Contents
+**Table of Contents**
 
 - [Basic operations](#basic-operations)
 - [Change template](#change-template)
