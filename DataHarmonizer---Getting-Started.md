@@ -1,5 +1,3 @@
-# Getting Started with the DataHarmonizer
-
 **Table of Contents**
 
 - [Basic operations](#basic-operations)
