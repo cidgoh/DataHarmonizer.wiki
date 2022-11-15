@@ -2,10 +2,22 @@
 
 ### Table of Contents
 
-- [Basic Operations](#editCopyPastDelete)
-- [Change Template](#editCopyPastDelete)
+- [Basic operations](#basic-operations)
+- [Change template](#change-template)
+- [Toggle required columns](#toggle-required-columns)
+- [Field header information](#field-header-information)
+- [Selecting picklist values](#selecting-picklist-values)
+- [Validating](#validating)
+- [Toggle rows](#toggle-rows)
+- [Show section](#show-section)
+- [Jump to column](#jump-to-column)
+- [Fill column with specified value](#fill-column-with-specified-value)
+- [Exporting](#exporting)
+- [Provenance](#provenance)
+- [More information](#more-information)
+- [Version info & updates](#version-info---updates)
 
-## Basic Operations <editCopyPastDelete>
+## Basic operations
 
 The DataHarmonizer contextual data collection template
  and validator application enables users to enter data as
@@ -16,7 +28,7 @@ The DataHarmonizer contextual data collection template
 
 ![edit copy paste delete](https://github.com/cidgoh/DataHarmonizer/blob/master/images/editCopyPasteDelete.gif)
 
-## Change Template <changeTemplate>
+## Change template
 
 The default template loaded is the "CanCOGeN Covid-19" 
 template. To change the spreadsheet template, select the  white text box to the right of **Template**, it always 
@@ -29,7 +41,7 @@ the template.
 
 ![change template](https://github.com/cidgoh/DataHarmonizer/blob/master/images/changeTemplate.gif)
 
-## toggleRequiredCols
+## Toggle required columns
 
 Fields are color-coded; required fields (minimal
  metadata) are yellow, strongly recommended fields are
@@ -39,7 +51,7 @@ Fields are color-coded; required fields (minimal
 
 ![toggle required columns](https://github.com/cidgoh/DataHarmonizer/blob/master/images/toggleRequiredCols.gif)
 
-## doubleClickHeaders
+## Field header information
 
 Double click on field headers to see the definition of
  the field, guidance on filling in the field, and
@@ -48,7 +60,7 @@ Double click on field headers to see the definition of
 
 ![double click headers](https://github.com/cidgoh/DataHarmonizer/blob/master/images/doubleClickHeaders.gif)
 
-## selectingVals
+## Selecting picklist values
 
 Picklists of controlled vocabulary are available for
  many fields. There are dropdown menus for some, and
@@ -59,7 +71,7 @@ Picklists of controlled vocabulary are available for
 
 ![selecting values](https://github.com/cidgoh/DataHarmonizer/blob/master/images/selectingVals.gif)
 
-## validatingCells
+## Validating
 
 When you’re done entering your data, you can validate
  values by clicking on **Validate**. Errors and missing
@@ -72,7 +84,7 @@ You can navigate to and between errors by clicking the
 
 ![validating](https://github.com/cidgoh/DataHarmonizer/blob/master/images/validatingCells.gif)
 
-## showRows
+## Toggle rows
 
 To facilitate editing data post-validation, you can
  change your view to only **Show valid rows** or only
@@ -82,7 +94,7 @@ To facilitate editing data post-validation, you can
 
 ![show rows](https://github.com/cidgoh/DataHarmonizer/blob/master/images/showRows.gif)
 
-## showSection
+## Show section
 
 You can quickly navigate to a section of fields by
  selecting **Settings** and then selecting one of the
@@ -90,7 +102,7 @@ You can quickly navigate to a section of fields by
 
 ![show section](https://github.com/cidgoh/DataHarmonizer/blob/master/images/showSection.gif)
 
-## jumpToColumn
+## Jump to column
 
 You can quickly navigate to a column by selecting
  **Settings** > **Jump to…**. An in-app window will appear,
@@ -101,7 +113,7 @@ You can quickly navigate to a column by selecting
 
 ![jump to column](https://github.com/cidgoh/DataHarmonizer/blob/master/images/jumpToColumn.gif)
 
-## fillColumn
+## Fill column with specified value
 
 You can also automatically fill a column with a specified 
 value, but only in rows with corresponding values in the
@@ -113,7 +125,7 @@ value, but only in rows with corresponding values in the
 
 ![fill column](https://github.com/cidgoh/DataHarmonizer/blob/master/images/fillColumn.gif)
 
-## exportingFiles
+## Exporting
 
 When you’ve entered and validated your data, you can
  save it as a `.xlsx`, `.xls`, `.tsv`, `.csv`, or `.json` format
@@ -127,7 +139,7 @@ When you’ve entered and validated your data, you can
 
 ![exporting files](https://github.com/cidgoh/DataHarmonizer/blob/master/images/exportingFiles.gif)
 
-## provenance
+## Provenance
 If your template uses the DataHarmonizer provenance field,
  provenance information will automatically be added upon
  **Validation** for all rows containing data. Provenance
@@ -137,7 +149,7 @@ If your template uses the DataHarmonizer provenance field,
 
 ![provenance](https://github.com/cidgoh/DataHarmonizer/blob/master/images/provenace.gif)
 
-## moreInfo
+## More information
 
 You can find more information about a template under
  the **Help** button. **Reference Guide** includes additional
@@ -150,7 +162,7 @@ For a reference guide that includes picklist
 
 ![more info](https://github.com/cidgoh/DataHarmonizer/blob/master/images/moreInfo.gif)
 
-## versionUpdate
+## Version info & updates
 
 Make sure you are using the latest version of the
  DataHarmonizer (and your template). You can check your
