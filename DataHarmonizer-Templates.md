@@ -16,7 +16,7 @@ Before getting into the details, we should note LinkML's basic names for data sc
 
 The command line [/script/linkml.py](https://github.com/cidgoh/DataHarmonizer/blob/master/script/linkml.py) python script is required to generate a **schema.js** file from a source **schema.yaml** file.  (DataHarmonizer can't read a LinkML in its native YAML format and still run as a webserver-less browser app, hence this build step).  With a terminal window open on a particular template directory,
 
-`> python3 ../../script/linkml.py -i schema.yaml`
+`> python3 ../../../script/linkml.py -i schema.yaml`
 
 will generate a **schema.js** file in the same directory (the -i input parameter allows selection of source LinkML schema files having different names but the output is always schema.js).  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script adds the template(s) in schema.js to the DataHarmonizer templates menu.  It creates the **/web/template/menu.json** script if needed, and then augments or updates the list of templates it contains with the schema template(s) being generated.
 
