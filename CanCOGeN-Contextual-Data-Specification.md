@@ -1,4 +1,4 @@
-![CanCOGeN VirusSeq](https://www.genomecanada.ca/sites/default/files/images/featured/banners-virusseq.jpg)
+![CanCOGeN VirusSeq](https://genomecanada.ca/wp-content/uploads/2022/01/cancogenvirusseq-graphic.png)
 
 # Table of Contents
 
@@ -122,7 +122,7 @@ Click [here](https://drive.google.com/drive/folders/1BADfTQ1hIKg8CZCGL_dyliDT4wu
 
 A spreadsheet application developed for the Canadian COVID Genomics Network (CanCOGen) to harmonize and validate COVID-19 contextual data prior to sharing with the Canadian SARS-CoV-2 national genomics database.
 
-**Latest release** can be found on GitHub at https://github.com/Public-Health-Bioinformatics/DataHarmonizer/releases
+**Latest release** can be found on GitHub at https://github.com/cidgoh/pathogen-genomics-package/releases
 
 #  Curation and Dataflow
 
@@ -155,7 +155,7 @@ The CanCOGeN contextual data specification is now being adopted and implemented 
 | South Africa | [BAOBAB LIMS](https://baobablims.org/) | <img src="https://baobablims.org/wp-content/uploads/2018/11/cropped-Baobab-LOGO.png" alt="BAOBAB LIMS Logo" height="50"> |
 | USA | [SPHERES](https://www.cdc.gov/coronavirus/2019-ncov/covid-data/spheres.html) | <img src="https://www.cdc.gov/coronavirus/2019-ncov/images/covid-data/spheres-covid.png" alt="SPHERES Logo" height="50"> |
 | USA | TOAST CDC | |
-| USA | [NCBI](https://www.ncbi.nlm.nih.gov/) | <img src="http://www.lib.berkeley.edu/BIOS/images/NCBI-Logo_sm.jpg" alt="NCBI Logo" height="50"> |
+| USA | [NCBI](https://www.ncbi.nlm.nih.gov/) | <img src="[http://www.lib.berkeley.edu/BIOS/images/NCBI-Logo_sm.jpg" alt="NCBI Logo" height="50](https://www.ncbi.nlm.nih.gov/coreutils/nwds/img/logos/AgencyLogo.svg)"> |
 
 _* Private Company_
 
@@ -230,6 +230,6 @@ Users are also encouraged to contact the contextual data harmonization team as t
  
 If you have any ideas for improving the COVID-19 DataHarmonizer, or have encountered any problems running the application, GitHub users may open an [issue for discussion](https://github.com/Public-Health-Bioinformatics/DataHarmonizer/issues).
 
-For more information or further assistance please contact Dr. William Hsiao at wwhsiao@sfu.ca or Dr. Emma Griffiths at emma.griffiths@bccdc.ca.
+For more information or further assistance please contact Dr. William Hsiao at wwhsiao@sfu.ca or Dr. Emma Griffiths at emma_griffiths@sfu.ca.
 
 
