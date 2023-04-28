@@ -1,6 +1,6 @@
 # DataHarmonizer Standard Operating Procedures (SOPs)
 
-Instructions for installation, use, and data curation.
+SOPS include instructions for installation, use, and data curation.
 
 ### Accessing SOPS within the DataHarmonizer
 
