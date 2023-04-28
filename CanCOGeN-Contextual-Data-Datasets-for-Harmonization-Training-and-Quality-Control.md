@@ -1,6 +1,6 @@
 Harmonizing contextual data to a data standard can be challenging when your original dataset contains different data structures. Examples of harmonized data can help demonstrate expectations and how to troubleshoot data transformations. Below are a series of mock datasets intended to aid in data harmonization training and quality control using the DataHarmonizer for implementing the CanCOGeN SARS-CoV-2 contextual data standard.
 
-
+_Datasets based on DataHarmonizer v0.15.1_
 
 ### **“Gold Standard Dataset”**
 
