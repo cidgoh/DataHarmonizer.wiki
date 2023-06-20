@@ -20,8 +20,6 @@ The command line [/script/linkml.py](https://github.com/cidgoh/DataHarmonizer/bl
 
 will generate a **schema.js** file in the same directory (the -i input parameter allows selection of source LinkML schema files having different names but the output is always schema.js).  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script adds the template(s) in schema.js to the DataHarmonizer templates menu.  It creates the **/web/template/menu.json** script if needed, and then augments or updates the list of templates it contains with the schema template(s) being generated.
 
-_Note that DataHarmonizer <=0.15.5 only allowed one template per template folder (in data.js), while the LinkML specification brings the ability to have multiple templates in a single schema.yaml specification, with the sharing of fields and picklists._
-
 Note, if you want to validate a hand-edited schema.yaml from LinkML's perspective, you can use the gen_yaml program that is provided with LinkML runtime:
 
 `> gen-linkml --format yaml schema.yaml`
@@ -284,18 +282,4 @@ The key to activating this functionality is in the field names.  Given a field n
 
 ## Testing and using templates
 
-A number of templates are hard-coded into the DataHarmonizer menu system (see web/templates/menu.json), but one can load a template that is not in the menu by using the following URL pattern with "template" parameter:
-
-    //[DataHarmonizer app path folder]/index.html?template=[template folder name]/[template name]
-
-For example, local file reference
-
-    file:///Users/[DataHarmonizer app path folder]/index.html?template=gisaid/GISAID
-
-or web URL
-
-    http://genepio.org/DataHarmonizer/index.html?template=gisaid/GISAID
-
-can be used to access the GISAID template in the DataHarmonizer /template/gisaid/ folder. 
-
-This enables development and use of customized or new templates. _Note: DataHarmonizer <=0.15.5 only needed the template folder name, but as we can now store multiple templates in a template folder, the template folder name must be specified too._
+A number of templates are hard-coded into the DataHarmonizer menu system (see /web/templates/menu.json).  Currently, compiling new ones into the menu requires either the "yarn dev" command for browser testing, or "yarn build:web" command for packaging into a stand-alone DH app. We aim to add a function soon to allow development and testing of a schema.yaml template without having to recompile via a browser URL parameter.
