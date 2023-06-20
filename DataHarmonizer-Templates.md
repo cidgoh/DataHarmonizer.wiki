@@ -12,13 +12,13 @@ Before getting into the details, we should note LinkML's basic names for data sc
 * A LinkML **enum** holds a flat or hierarchic list of categorical picklist values that can be used by one or more slots.
 * A LinkML **type** often corresponds to a database field datatype, and is referenced in a slot's **range** of acceptable values.
 
-## Building schema.js
+## Building schema.json
 
-The command line [/script/linkml.py](https://github.com/cidgoh/DataHarmonizer/blob/master/script/linkml.py) python script is required to generate a **schema.js** file from a source **schema.yaml** file.  (DataHarmonizer can't read a LinkML in its native YAML format and still run as a webserver-less browser app, hence this build step).  With a terminal window open on a particular template directory,
+The command line [/script/linkml.py](https://github.com/cidgoh/DataHarmonizer/blob/master/script/linkml.py) python script is required to generate a **schema.json** file from a source **schema.yaml** file.  (DataHarmonizer can't read a LinkML in its native YAML format and still run as a webserver-less browser app, hence this build step).  With a terminal window open on a particular template directory,
 
 `> python3 ../../../script/linkml.py -i schema.yaml`
 
-will generate a **schema.js** file in the same directory (the -i input parameter allows selection of source LinkML schema files having different names but the output is always schema.js).  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.js .  Also, this script adds the template(s) in schema.js to the DataHarmonizer templates menu.  It creates the **/web/template/menu.json** script if needed, and then augments or updates the list of templates it contains with the schema template(s) being generated.
+will generate a **schema.json** file in the same directory (the -i input parameter allows selection of source LinkML schema files having different names but the output is always schema.json).  This script uses LinkML runtime calls to augment classes and add generic LinkML datatypes to schema.json .  Also, this script adds the template(s) in schema.json to the DataHarmonizer templates menu.  It creates the **/web/template/menu.json** script if needed, and then augments or updates the list of templates it contains with the schema template(s) being generated.
 
 Note, if you want to validate a hand-edited schema.yaml from LinkML's perspective, you can use the gen_yaml program that is provided with LinkML runtime:
 
@@ -32,11 +32,16 @@ Each web/templates/ subfolder typically includes:
 
 | file | description |
 | --- | --- |
-| **schema.js** | A file containing the **schema.yaml** content, with some adjustments, in json format which DataHarmonizer loads directly in main.html. |
+| **schema.json** | A file containing the **schema.yaml** content, with some adjustments, in json format which DataHarmonizer loads directly in main.html. |
 | **schema.yaml** | A YAML formatted file containing a LinkML specification for one or more spreadsheet templates, each represented as a LinkML class (which defines all columns and sections of columns for the spreadsheet), along with any necessary supporting LinkML "enums", "types", and "slots". |
 | **SOP.pdf** | Statement of Procedure document. Note, if this isn't included, a broken link will occur in Help menu's SOP link. |
 | **export.js** | Contains permitted export data formats, and any custom transformation case code that DataHarmonizer's generic field export options can't handle. |
 | **exampleInput/** | A folder containing spreadsheet data that tests validation success or failure cases. |
+
+**export.js** minimally can contain:
+
+`// A dictionary of possible export formats`
+`export default {};`
 
 ### DataHarmonizer schema.yaml generation
 
