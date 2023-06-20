@@ -40,8 +40,10 @@ Each web/templates/ subfolder typically includes:
 
 **export.js** minimally can contain:
 
-`// A dictionary of possible export formats`
-`export default {};`
+```
+// A dictionary of possible export formats
+export default {};
+```
 
 ### DataHarmonizer schema.yaml generation
 
