@@ -26,6 +26,8 @@ Note, if you want to validate a hand-edited schema.yaml from LinkML's perspectiv
 
 This will indicate whether schema.yaml is in good shape by outputting a textual display of the schema. It tests a few things that the linkml.py script itself doesn't check.
 
+## Using column and picklist tables to generate schema.yaml
+
 A way to produce schema.yaml from two (e.g. Google) spreadsheets containing column and picklist specifications is provided on the [Managing-schema.yaml](https://github.com/cidgoh/DataHarmonizer/wiki/Managing-schema.yaml#building-schemayaml-via-field-and-picklist-tables) page where the **tabular_to_schema.py** command is explained.
 
 ## Template folder file overview
