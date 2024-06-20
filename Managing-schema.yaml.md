@@ -1,9 +1,6 @@
 ## Building schema.yaml via field and picklist tables
 
-A LinkML **schema.yaml** file can be maintained directly with a text editor or some other editing tool, but there are a few ways to generate schema.yaml from specifications held in team editable Google Sheets for example, making it easier to maintain:
-
-* LinkML offers a [Schemasheets](https://linkml.io/schemasheets/) spreadsheet method.
-* DataHarmonizer has a similar system pitched at users without any LinkML experience, but which still requires a bit of programmer-level setup.  Three files are required which can be kept in a template folder alongside schema.yaml etc.
+A LinkML **schema.yaml** file can be maintained directly with a text editor or some other editing tool, but we provide details on an approach that uses team editable Google Sheets that makes it easier to maintain.  It still requires a bit of programmer-level setup.  Three files are required which are used to generate schema.yaml:
 
 - **schema_core.yaml** for specifying the necessary parts of a LinkML schema as a whole
 - **schema_slots.tsv**, a tab delimited text file for specifying templates and their fields (LinkML classes and their slots).
@@ -13,14 +10,20 @@ To generate or refresh **schema.yaml** from the above, run this in the template'
 
 `> python3 ../../../script/tabular_to_schema.py`
 
-For the .tsv and .yaml files, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
+
+**NOTE:** to support code generation functionality, LinkML advises a standard naming convention:
+  - Class (template) names and Enum list names be in **caps camelCase**, e.g. "MyTemplate"
+  - Slot (field) names be in all **lowercase snake_case**, i.e. that allows underscores. E.g. "specimen_collector_sample_id"
+
+Also, regarding .tsv and .yaml file content, although UTF8 characters are generally acceptable, it helps to normalize any quotes or dashes in column header or field text to basic - and " quotes.
 
 ### schema_core.yaml specification:
 
-As mentioned in the [template intro](https://github.com/cidgoh/DataHarmonizer/wiki/DataHarmonizer-Templates), the schema_core.yaml contains a list of all possible templates for a folder, and supporting information. For those who are building schema.yaml from the 3 files above, the schema_core.yaml file populates schema.yaml's top level entities, including:
+As mentioned in the [template intro](https://github.com/cidgoh/DataHarmonizer/wiki/DataHarmonizer-Templates), the schema_core.yaml contains a list of all possible templates for a folder, and supporting information. It populates schema.yaml's top level entities, including:
 
 * A generic resolvable URI for the schema.
 * A name and description for the schema.
+* A list of one or more languages the schema has translations in.
 * An imports section that indicates below to include the LinkML built-in data types such as decimal and date.
 * A list of prefixes that may occur in ontology or other term IRI references.
 * Objects containing dictionaries of classes (templates), slots (fields), enumerations (pick lists), types (datatypes), and settings (search & replace key / values).
@@ -32,6 +35,8 @@ id: https://example.com/CanCOGeN_Covid-19
     name: CanCOGeN_Covid-19
     description: ""
     version: "1.0.0"
+    in_language:
+      - en
     imports:
       - "linkml:types"
     prefixes:
@@ -137,3 +142,9 @@ Two additional features enable many common transform tasks:
 * In addition, if a targeted export field is specified as a key:value pair, i.e. "[export field name]:[string]" format, then the input field value will be transformed to the given export string value. This allows conversion of values from source to export, and is pertinent to selection lists choices that vary across systems but which are semantically equivalent.
 
 There are inevitably export data transformation cases that the above functionality can't handle.  For this custom coding in an **export.js** file is required.
+
+### Multilingual functionality
+
+Coming soon!  A preparatory step is possible now however - one can generate language variants of schemas by expressing more than one language of a schema using the in_language attribute on the schema.  
+
+As well the schema_slots.tsv and schema_enums.tsv can have textual fields like title, description, comments, guidance, and examples be accompanied by the same fields but in different languages and with the itf language code appended to them, e.g. title_fr, description_fr, comments_fr, guidance_fr and examples_fr.
