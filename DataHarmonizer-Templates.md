@@ -75,6 +75,8 @@ From the example schema_core.yaml below, the "CanCOGeN Covid-19" schema will be 
 id: https://example.com/CanCOGeN_Covid-19
     name: CanCOGeN_Covid-19
     description: ""
+    in_language: 
+      - en
     imports:
       - "linkml:types"
     prefixes:
