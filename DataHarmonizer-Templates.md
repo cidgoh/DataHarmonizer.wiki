@@ -34,7 +34,7 @@ If you want to validate schema.yaml from LinkML's perspective, you can use the l
 
 `> linkml-lint schema.yaml`
 
-This will indicate whether schema.yaml is in good shape by outputting a textual display of the schema. 
+This will indicate whether schema.yaml is in good shape by outputting a textual display of the schema.  Note that this program may issue warnings about enumeration "permissible_values" items not being "standard names" if they have spaces in them.  This happens when an enumeration item only has a title attribute, and no "name" attribute; The name attribute is expected to be in lowercase snake_case form, but if it isn't provided, the title is reused for the name attribute.
 
 For those users who want to dispense with the schema core, slots and enums files mentioned above, and just hand-edit the **/web/templates/[template folder]/schema.yaml** file, this is doable, since a **/script/linkml.py** script is designed to convert schema.yaml to schema.json.  The script will also automatically add the templates to the menu.js folder if they aren't already listed in it.
 
