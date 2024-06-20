@@ -145,6 +145,4 @@ There are inevitably export data transformation cases that the above functionali
 
 ### Multilingual functionality
 
-Coming soon!  A preparatory step is possible now however - one can generate language variants of schemas by expressing more than one language of a schema using the in_language attribute on the schema.  
-
-Translated text is held directly in the schema_slots.tsv and schema_enums.tsv files by having textual fields like title, description, comments, guidance, and examples be accompanied by the same fields but in different languages and with the ITF language code appended to them, e.g. title_fr, description_fr, comments_fr, guidance_fr and examples_fr.
+Coming soon!  A preparatory step is possible now however - one can generate language variants of schemas by expressing more than one language of a schema using the in_language attribute on the schema as shown in schema above.  Translated text is held directly in the schema_slots.tsv and schema_enums.tsv files by having textual fields like title, description, comments, guidance, and examples be accompanied by the same fields but in different languages and with the ITF language code appended to them, e.g. title_fr, description_fr, comments_fr, guidance_fr and examples_fr.
